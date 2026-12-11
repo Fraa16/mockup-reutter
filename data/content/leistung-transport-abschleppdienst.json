@@ -8,7 +8,7 @@
     "hero": {
         "kicker": "Leistung 08 · Transport",
         "titel": "Wenn das Fahrzeug nicht fahren kann. Oder nicht fahren soll.",
-        "lead": "Abschleppen und Transporte deutschlandweit. Mit eigenem Fahrzeug — wer den Auftrag annimmt, fährt auch.",
+        "lead": "Abschleppen und Transporte deutschlandweit. Mit eigenem Fahrzeug.",
         "cta": "Transport anfragen",
         "bild": "transporter-anhaenger-s-klasse-motorworld-aca43.webp",
         "bild_alt": "Silberner Reutter-Transporter mit Autoanhänger, darauf eine zweifarbige Mercedes S-Klasse, vor einer Hallenzeile",
@@ -21,7 +21,7 @@
         "punkte": [
             {
                 "titel": "Eigenes Fahrzeug",
-                "text": "Wir geben den Auftrag nicht weiter. Wer ihn annimmt, fährt auch."
+                "text": "Transporter mit Allrad und Autoanhänger — beide gehören zum Betrieb."
             },
             {
                 "titel": "Fahrbereit muss es nicht sein",
