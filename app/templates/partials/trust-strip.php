@@ -20,7 +20,11 @@ $punkte = $punkte ?? content('home')['trust'];
         <?= swash() ?>
         <div>
           <h3><?= h($punkt['titel']) ?></h3>
+          <?php /* Unterzeile darf leer sein — seit Dezember 2026 bei zwei der
+                  vier Punkte, auf Daniels Wunsch. */ ?>
+          <?php if (trim((string) ($punkt['text'] ?? '')) !== ''): ?>
           <p><?= h($punkt['text']) ?></p>
+          <?php endif; ?>
         </div>
       </div>
       <?php endforeach; ?>

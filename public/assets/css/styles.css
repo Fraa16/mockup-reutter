@@ -2736,6 +2736,22 @@ a.recht-chip:hover{border-color:var(--red);color:#fff}
   margin-top:8px;font:500 12.5px/1.4 var(--font-body);letter-spacing:.06em;text-transform:uppercase;
 }
 .ozon-hero-werte .btn{flex:none}
+/* Handy: „Halle / nicht mobil" stand als grosse Kennzahl zwischen Text und
+   Knoepfen und las sich wie eine Ueberschrift (Daniel, Dezember 2026: „muss
+   man ueberarbeiten"). Dort wird daraus eine kurze Notiz in einer Zeile,
+   die Knoepfe ruecken naeher an den Text. */
+@media (max-width: 640px){
+  .leistung-hero.ist-ozon h1{margin-bottom:24px}
+  .leistung-hero.ist-ozon .lead{margin-top:20px;font-size:17px}
+  .ist-ozon .ozon-hero-werte{padding-top:22px;gap:18px}
+  .ist-ozon .ozon-hero-werte .hero-kennzahl{
+    display:flex;align-items:baseline;gap:10px;width:100%;
+    padding:2px 0 2px 12px;border-left:3px solid var(--red);
+  }
+  .ist-ozon .ozon-hero-werte .hero-kennzahl .wert{font-size:17px;letter-spacing:.02em;text-transform:uppercase}
+  .ist-ozon .ozon-hero-werte .hero-kennzahl .label{margin-top:0;font-size:12.5px}
+  .ist-ozon .ozon-hero-werte .hero-kennzahl .label::before{content:"·";margin-right:10px;color:var(--gray-500)}
+}
 
 /* --- Geruchsdiagnose: Chips über einer Tafel ---------------------------- */
 .diagnose{background:var(--light-bg);padding:var(--sekt-oben) 0 var(--sekt-unten);border-top:5px solid var(--red)}

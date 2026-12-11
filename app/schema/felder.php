@@ -238,6 +238,7 @@ return [
                      'hilfe' => 'Vierstellig, z. B. 2005. Die Jahre im Handwerk rechnet die Seite daraus — die Zahl altert nicht.'],
                     ['pfad' => 'kennzahlen.google_bewertung.wert', 'typ' => 'text', 'label' => 'Google-Bewertung', 'hilfe' => 'Mit Komma, z. B. 4,9. Steht auch im runden Siegel.'],
                     ['pfad' => 'kennzahlen.google_anzahl.wert',    'typ' => 'text', 'label' => 'Anzahl Google-Rezensionen', 'hilfe' => 'Gerundet mit Plus, z. B. 300+ — dann muss die Zahl nicht bei jeder neuen Rezension nachgezogen werden.'],
+                    ['pfad' => 'kennzahlen.google_bewertungen_url', 'typ' => 'text', 'label' => 'Link direkt zu den Rezensionen', 'hilfe' => 'Wohin das runde Bewertungssiegel führt. Leer: zum Google-Profil.'],
                     ['pfad' => 'kennzahlen.google_profil_url',     'typ' => 'text', 'label' => 'Link zum Google-Profil',
                      'hilfe' => 'Die Bewertung im Fußbereich wird damit anklickbar — so kann jeder sie nachprüfen. Leer lassen schaltet den Link ab.'],
                 ],

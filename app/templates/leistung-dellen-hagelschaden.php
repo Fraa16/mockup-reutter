@@ -223,7 +223,7 @@ partial('kopf', [
         <div class="kicker"><?= swash() ?><span class="label"><?= h(get($seite, 'faq.kicker')) ?></span></div>
         <h2><?= h(get($seite, 'faq.titel')) ?></h2>
         <div class="cta-row">
-          <?php partial('anruf-knoepfe', ['groesse' => 'kompakt', 'anruf_klasse' => 'btn-dark', 'zweit_klasse' => 'btn-linie']); ?>
+          <?php partial('anruf-knoepfe', ['groesse' => 'kompakt', 'anruf_klasse' => 'btn-dark', 'zweit_klasse' => 'btn-linie', 'zweit' => 'mail', 'betreff' => $leistung['titel']]); ?>
         </div>
       </div>
       <?php /* <details> statt eigener Klapplogik: funktioniert ohne JavaScript

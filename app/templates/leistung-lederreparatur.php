@@ -199,7 +199,7 @@ partial('kopf', [
         <h2><?= h(get($seite, 'preis.titel')) ?></h2>
         <p><?= h(get($seite, 'preis.text')) ?></p>
         <div class="cta-row">
-          <?php partial('anruf-knoepfe', ['groesse' => 'kompakt']); ?>
+          <?php partial('anruf-knoepfe', ['groesse' => 'kompakt', 'zweit' => 'mail', 'betreff' => $leistung['titel']]); ?>
         </div>
       </div>
       <div class="pflege">
@@ -219,10 +219,6 @@ partial('kopf', [
   <div class="wrap">
     <div class="faq-offen-head">
       <h2><?= h(get($seite, 'faq.titel')) ?></h2>
-      <p>
-        <?= h(get($seite, 'faq.hinweis_vor')) ?><br>
-        <a href="<?= attr(anruf()['ziel']) ?>"><?= h(anruf()['anzeige']) ?></a>
-      </p>
     </div>
     <div class="faq-offen-grid">
       <?php foreach (get($seite, 'faq.fragen', []) as $f): ?>

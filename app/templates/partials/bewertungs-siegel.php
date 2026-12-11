@@ -23,7 +23,13 @@ $s       = site();
 $klasse  = trim('bewertungs-siegel ' . ($klasse ?? ''));
 $schnitt = (string) get($s, 'kennzahlen.google_bewertung.wert', '');
 $anzahl  = (string) get($s, 'kennzahlen.google_anzahl.wert', '');
-$profil  = (string) get($s, 'kennzahlen.google_profil_url', '');
+/* Seit Dezember 2026 kann das Siegel direkt zu den Rezensionen fuehren
+   (Daniel: „Verlinkung sollte direkt auf Kommentar-Section"). Ohne eigene
+   Adresse dafuer bleibt es beim Profil. */
+$profil  = (string) get($s, 'kennzahlen.google_bewertungen_url', '');
+if ($profil === '') {
+    $profil = (string) get($s, 'kennzahlen.google_profil_url', '');
+}
 $pfad    = 'siegel-ring-' . $nr;
 
 if ($schnitt === '') {
@@ -57,5 +63,5 @@ $attrs = $profil !== ''
     <text class="siegel-anzahl" x="100" y="146" text-anchor="middle"><?= h($anzahl) ?> Bewertungen</text>
     <?php endif; ?>
   </svg>
-  <span class="visually-hidden"><?= h($satz) ?><?= $profil !== '' ? ' — Profil bei Google, öffnet in neuem Tab' : '' ?></span>
+  <span class="visually-hidden"><?= h($satz) ?><?= $profil !== '' ? ' — Rezensionen bei Google, öffnet in neuem Tab' : '' ?></span>
 </<?= $tag ?>>
