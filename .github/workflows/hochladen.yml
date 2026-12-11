@@ -202,7 +202,7 @@ jobs:
           # Seit Oktober 2026 steht die Adresse nur noch im Impressum — der
           # Betrieb will angerufen werden, Kopf und Fuss zeigen sie nicht mehr.
           # Auf der Startseite gesucht, warnte die Probe bei jedem Lauf.
-          if ! seite=$(curl -sS --max-time 20 https://smartrepair-reutter.de/impressum/); then
+          if ! seite=$(curl -sS --max-time 20 https://www.smartrepair-reutter.de/impressum/); then
             echo "::warning::Impressum nicht abrufbar — Probe uebersprungen. Die Gegenprobe im naechsten Schritt sagt, ob die Seite laeuft."
             exit 0
           fi
@@ -217,12 +217,12 @@ jobs:
         run: |
           set -euo pipefail
           echo "Startseite:"
-          curl -sS -o /dev/null -w "  %{http_code}\n" https://smartrepair-reutter.de/
+          curl -sS -o /dev/null -w "  %{http_code}\n" https://www.smartrepair-reutter.de/
           echo "Unterseite (prueft die Umschreibregeln):"
-          curl -sS -o /dev/null -w "  %{http_code}\n" https://smartrepair-reutter.de/leistungen/
+          curl -sS -o /dev/null -w "  %{http_code}\n" https://www.smartrepair-reutter.de/leistungen/
           echo "Muss unerreichbar sein:"
           for pfad in /data/users.php /app/bootstrap.php /.user.ini; do
-            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://smartrepair-reutter.de$pfad")
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://www.smartrepair-reutter.de$pfad")
             echo "  $pfad -> $code"
             case "$code" in 200) echo "::error::$pfad ist erreichbar — app/ oder data/ liegen im Webbereich."; exit 1;; esac
           done

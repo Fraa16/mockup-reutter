@@ -6,10 +6,10 @@
 RewriteEngine On
 
 # --- Umzug: alte Adressen und kanonischer Host -------------------------------
-# NOCH NICHT AKTIV. Zum Scharfschalten die Rautezeichen vor den RewriteCond-
-# und RewriteRule-Zeilen entfernen — aber erst am Umschalttag, wenn beide
-# Domains auf diesen Ordner zeigen. Vorher sperrt die Kanonisierung die Seite
-# aus.
+# AKTIV seit dem Umschalttag am 11.12.2026. Beide Domains zeigen auf diesen
+# Ordner; clean-box.eu und die Schreibweise ohne www landen per 301 auf
+# https://www.smartrepair-reutter.de. Die Weiterleitungen bleiben dauerhaft —
+# ein Entfernen macht jeden alten Link und Verzeichniseintrag tot.
 #
 # Die Liste stammt aus der sitemap.xml der alten Seite (Stand 21.05.2011) plus
 # fuenf Adressen, die dort fehlen, weil die Seiten spaeter dazukamen:
@@ -43,31 +43,31 @@ RewriteEngine On
 # Search Console zeigt sie dann zum Nachtragen.
 
 # Die sechs Leistungsseiten
-#RewriteRule ^fahrzeugpflege_exterieur\.html$            https://www.smartrepair-reutter.de/leistungen/fahrzeugpflege-exterieur/ [L,R=301]
-#RewriteRule ^fahrzeugpflege_interieur\.html$            https://www.smartrepair-reutter.de/leistungen/fahrzeugpflege-interieur/ [L,R=301]
-#RewriteRule ^lackierarbeiten\.html$                     https://www.smartrepair-reutter.de/leistungen/lackierarbeiten/ [L,R=301]
-#RewriteRule ^dellenbeseitigung_hagelschaden\.html$      https://www.smartrepair-reutter.de/leistungen/dellen-hagelschaden/ [L,R=301]
-#RewriteRule ^lederreparatur\.html$                      https://www.smartrepair-reutter.de/leistungen/lederreparatur/ [L,R=301]
-#RewriteRule ^ozonbehandlung(\.html?|\.php)?$            https://www.smartrepair-reutter.de/leistungen/ozonbehandlung/ [L,R=301]
+RewriteRule ^fahrzeugpflege_exterieur\.html$            https://www.smartrepair-reutter.de/leistungen/fahrzeugpflege-exterieur/ [L,R=301]
+RewriteRule ^fahrzeugpflege_interieur\.html$            https://www.smartrepair-reutter.de/leistungen/fahrzeugpflege-interieur/ [L,R=301]
+RewriteRule ^lackierarbeiten\.html$                     https://www.smartrepair-reutter.de/leistungen/lackierarbeiten/ [L,R=301]
+RewriteRule ^dellenbeseitigung_hagelschaden\.html$      https://www.smartrepair-reutter.de/leistungen/dellen-hagelschaden/ [L,R=301]
+RewriteRule ^lederreparatur\.html$                      https://www.smartrepair-reutter.de/leistungen/lederreparatur/ [L,R=301]
+RewriteRule ^ozonbehandlung(\.html?|\.php)?$            https://www.smartrepair-reutter.de/leistungen/ozonbehandlung/ [L,R=301]
 
 # Beklebung war nie eine eigene Seite, sondern ein Abschnitt der
 # Lackierarbeiten. [NE] ist hier noetig, sonst macht Apache aus dem # ein %23
 # und die Sprungmarke greift nicht.
-#RewriteRule ^beklebung(\.html?|\.php)?$                 https://www.smartrepair-reutter.de/leistungen/lackierarbeiten/#beklebung [L,NE,R=301]
-#RewriteRule ^gallerie_beklebung(\.html?|\.php)?$        https://www.smartrepair-reutter.de/leistungen/lackierarbeiten/#beklebung [L,NE,R=301]
+RewriteRule ^beklebung(\.html?|\.php)?$                 https://www.smartrepair-reutter.de/leistungen/lackierarbeiten/#beklebung [L,NE,R=301]
+RewriteRule ^gallerie_beklebung(\.html?|\.php)?$        https://www.smartrepair-reutter.de/leistungen/lackierarbeiten/#beklebung [L,NE,R=301]
 
 # Die alte Galerie war nach Leistung aufgeteilt. Die neue filtert im Browser,
 # nicht ueber die Adresse — alle fuenf landen deshalb auf derselben Seite.
 # Thematisch richtig und allemal besser als ein 404.
-#RewriteRule ^gallerie\.html$                            https://www.smartrepair-reutter.de/galerie/ [L,R=301]
-#RewriteRule ^gallerie_exterieur\.html$                  https://www.smartrepair-reutter.de/galerie/ [L,R=301]
-#RewriteRule ^gallerie_interieur\.html$                  https://www.smartrepair-reutter.de/galerie/ [L,R=301]
-#RewriteRule ^gallerie_dellenbeseitigung_hagelschaden\.html$ https://www.smartrepair-reutter.de/galerie/ [L,R=301]
-#RewriteRule ^gallerie_lederreparatur\.html$             https://www.smartrepair-reutter.de/galerie/ [L,R=301]
+RewriteRule ^gallerie\.html$                            https://www.smartrepair-reutter.de/galerie/ [L,R=301]
+RewriteRule ^gallerie_exterieur\.html$                  https://www.smartrepair-reutter.de/galerie/ [L,R=301]
+RewriteRule ^gallerie_interieur\.html$                  https://www.smartrepair-reutter.de/galerie/ [L,R=301]
+RewriteRule ^gallerie_dellenbeseitigung_hagelschaden\.html$ https://www.smartrepair-reutter.de/galerie/ [L,R=301]
+RewriteRule ^gallerie_lederreparatur\.html$             https://www.smartrepair-reutter.de/galerie/ [L,R=301]
 
 # Kontakt und Impressum
-#RewriteRule ^kontakt_und_anfahrt\.html$                 https://www.smartrepair-reutter.de/kontakt/ [L,R=301]
-#RewriteRule ^impressum\.html$                           https://www.smartrepair-reutter.de/impressum/ [L,R=301]
+RewriteRule ^kontakt_und_anfahrt\.html$                 https://www.smartrepair-reutter.de/kontakt/ [L,R=301]
+RewriteRule ^impressum\.html$                           https://www.smartrepair-reutter.de/impressum/ [L,R=301]
 
 # Datenschutz und AGB. Beide stehen weder in der Sitemap von 2011 noch waren
 # sie sonst bekannt — sie kamen erst spaeter dazu (die AGB tragen im Google-
@@ -77,21 +77,21 @@ RewriteEngine On
 # Waeren sie hier nicht aufgefuehrt, liefe ausgerechnet die Datenschutz-
 # erklaerung der alten Seite auf einen 404 — eine Adresse, die aus jedem
 # Impressum und jedem Formular verlinkt war.
-#RewriteRule ^datenschutz(\.html?|\.php)?$               https://www.smartrepair-reutter.de/datenschutz/ [L,R=301]
-#RewriteRule ^agb(\.html?|\.php)?$                       https://www.smartrepair-reutter.de/agb/ [L,R=301]
+RewriteRule ^datenschutz(\.html?|\.php)?$               https://www.smartrepair-reutter.de/datenschutz/ [L,R=301]
+RewriteRule ^agb(\.html?|\.php)?$                       https://www.smartrepair-reutter.de/agb/ [L,R=301]
 
 # Die alte Startseite lag unter /index.php. Die Bedingung darueber ist kein
 # Zierrat: Ohne sie trifft diese Regel auch jeden internen Umschrieb des
 # Front-Controllers — der endet ja ebenfalls auf index.php — und jede einzelne
 # Seite der neuen Website liefe in eine Weiterleitungsschleife.
 # REDIRECT_STATUS ist beim ersten Aufruf leer und danach gesetzt.
-#RewriteCond %{ENV:REDIRECT_STATUS} ^$
-#RewriteRule ^index\.php$                                https://www.smartrepair-reutter.de/ [L,R=301]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^index\.php$                                https://www.smartrepair-reutter.de/ [L,R=301]
 
 # Zum Schluss: alles, was nicht schon oben abgebogen ist, auf den kanonischen
 # Host. Das faengt auch die alte Startseite ab.
-#RewriteCond %{HTTP_HOST} !^www\.smartrepair-reutter\.de$ [NC]
-#RewriteRule ^ https://www.smartrepair-reutter.de%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} !^www\.smartrepair-reutter\.de$ [NC]
+RewriteRule ^ https://www.smartrepair-reutter.de%{REQUEST_URI} [L,R=301]
 
 # --- HTTPS erzwingen ---------------------------------------------------------
 # Steht bewusst NACH dem Umzugsblock, nicht davor. Die Reihenfolge entscheidet

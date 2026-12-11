@@ -52,4 +52,64 @@ jobs:
       - name: Seiten im Browser pruefen
         env:
           REPO_STAND: http://127.0.0.1:8099
-        run: node .github/scripts/live-pruefung.mjs https://smartrepair-reutter.de
+        run: node .github/scripts/live-pruefung.mjs https://www.smartrepair-reutter.de
+
+      # Seit dem Umschalttag (11.12.2026): Die alten Adressen von clean-box.eu
+      # stehen im Google-Index und in Verzeichnissen. Jede muss in EINEM
+      # Sprung (301) auf ihr Ziel fuehren, und das Ziel muss antworten. Bricht
+      # eine Regel weg, verliert die Seite die Platzierung der alten Adresse —
+      # leise, ohne dass es jemand sieht. Deshalb bei jedem Lauf.
+      #
+      # Geprueft wird mit http://, nicht https: So steht die alte Seite im
+      # Index, und nur so faellt eine Kette aus zwei Spruengen auf.
+      - name: Umzug pruefen — Weiterleitungen und Freigabe fuer Google
+        run: |
+          set -uo pipefail
+          live=$(php -r 'echo json_decode(file_get_contents("data/content/site.json"), true)["seo"]["live_domain"] ?? "";')
+          if [ -z "$live" ]; then
+            echo "Seite noch nicht freigegeben (seo.live_domain leer) — Pruefung entfaellt."
+            exit 0
+          fi
+          ziel=https://www.smartrepair-reutter.de
+          fehler=0
+          pruefe() {
+            local alt="$1" soll="$2"
+            local antwort code wohin
+            antwort=$(curl -s -o /dev/null --max-time 20 -w '%{http_code} %{redirect_url}' "$alt") || antwort="000 -"
+            code=${antwort%% *}; wohin=${antwort#* }
+            if [ "$code" != "301" ] || [ "$wohin" != "$soll" ]; then
+              echo "::error::$alt -> $code $wohin (erwartet 301 -> $soll)"; fehler=1; return
+            fi
+            code=$(curl -s -o /dev/null --max-time 20 -w '%{http_code}' "$soll")
+            if [ "$code" != "200" ]; then
+              echo "::error::Ziel $soll antwortet mit $code"; fehler=1; return
+            fi
+            echo "  ok  $alt -> $soll"
+          }
+          pruefe http://www.clean-box.eu/                                   $ziel/
+          pruefe http://clean-box.eu/fahrzeugpflege_interieur.html          $ziel/leistungen/fahrzeugpflege-interieur/
+          pruefe http://www.clean-box.eu/agb.html                           $ziel/agb/
+          pruefe http://www.clean-box.eu/impressum.html                     $ziel/impressum/
+          pruefe http://www.clean-box.eu/ozonbehandlung.html                $ziel/leistungen/ozonbehandlung/
+          pruefe http://www.clean-box.eu/kontakt_und_anfahrt.html           $ziel/kontakt/
+          pruefe http://www.clean-box.eu/fahrzeugpflege_exterieur.html      $ziel/leistungen/fahrzeugpflege-exterieur/
+          pruefe http://www.clean-box.eu/datenschutz.html                   $ziel/datenschutz/
+          pruefe http://www.clean-box.eu/dellenbeseitigung_hagelschaden.html $ziel/leistungen/dellen-hagelschaden/
+          pruefe http://www.clean-box.eu/gallerie.html                      $ziel/galerie/
+          pruefe http://www.clean-box.eu/lackierarbeiten.html               $ziel/leistungen/lackierarbeiten/
+          pruefe http://www.clean-box.eu/lederreparatur.html                $ziel/leistungen/lederreparatur/
+          pruefe http://smartrepair-reutter.de/kontakt/                     $ziel/kontakt/
+          pruefe https://smartrepair-reutter.de/galerie/                    $ziel/galerie/
+
+          robots=$(curl -s --max-time 20 "$ziel/robots.txt")
+          if grep -qiE '^Disallow:[[:space:]]*/[[:space:]]*$' <<<"$robots"; then
+            echo "::error::robots.txt sperrt die ganze Seite fuer Google."; fehler=1
+          else
+            echo "  ok  robots.txt gibt frei"
+          fi
+          if curl -s --max-time 20 "$ziel/" | grep -qi 'noindex'; then
+            echo "::error::Die Startseite traegt noch noindex."; fehler=1
+          else
+            echo "  ok  Startseite ohne noindex"
+          fi
+          exit $fehler
