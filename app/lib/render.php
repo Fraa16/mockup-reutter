@@ -215,6 +215,24 @@ function festnetz(): array
 }
 
 /**
+ * E-Mail-Link fuer „Fotos schicken": Betreff und ein angefangener Text stehen
+ * schon drin, damit der Kunde nur noch die Fotos anhaengt.
+ *
+ * Seit Dezember 2026, auf Daniels Wunsch: In den Preisbloecken stand vorher
+ * zweimal eine Telefonnummer. Die E-Mail ist dort die echte Alternative —
+ * wer nicht anrufen mag, schickt Fotos.
+ */
+function mail_link(string $betreff = ''): string
+{
+    $adresse = (string) get(site(), 'kontakt.email', '');
+    $betreff = $betreff !== '' ? 'Anfrage: ' . $betreff : 'Anfrage';
+    $text    = "Hallo,\n\nkurz zu meinem Fahrzeug und was ansteht:\n\n\n"
+             . "Fotos hänge ich an. Erreichbar bin ich unter:\n\nViele Grüße";
+
+    return 'mailto:' . $adresse . '?subject=' . rawurlencode($betreff) . '&body=' . rawurlencode($text);
+}
+
+/**
  * Kleine Bildzeichen fuer die Kontaktknoepfe, direkt im Markup.
  *
  * Als Inline-SVG statt als Datei: kein zusaetzlicher Abruf, und die Farbe
@@ -229,6 +247,7 @@ function icon(string $name, string $class = 'icon'): string
     $pfade = [
         'aufklappen' => 'M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z',
         'telefon'  => 'M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z',
+        'mail'      => 'M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z',
         'werkstatt' => 'M22 21V7L12 3 2 7v14h5v-9h10v9h5zm-11-2H9v2h2v-2zm2-3h-2v2h2v-2zm2 3h-2v2h2v-2z',
     ];
     if (!isset($pfade[$name])) {

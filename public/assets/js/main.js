@@ -85,10 +85,33 @@
     const chipleiste = document.getElementById('hotspot-chips');
     if (chipleiste) chipleiste.hidden = false;
 
+    // Tippt man auf dem Handy einen Marker im Bild an, wechselt die Tafel —
+    // die Chipleiste blieb aber stehen, und der aktive Chip lag oft ausserhalb
+    // (Daniel, Dezember 2026: „springen nicht auf die ausgewaehlte Nummer").
+    // Jetzt rollt die Leiste den aktiven Chip in die Mitte. Nur waagerecht:
+    // scrollIntoView wuerde auch die Seite verschieben.
+    const chips = chipleiste ? Array.from(chipleiste.querySelectorAll('.hotspot-chip')) : [];
+    const bewegungArm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let ersterLauf = true;
+
     umschalter({
       bereich:  'hotspot',
       schalter: ['.hotspot-dot', '.hotspot-chip'],
       tafeln:   '.hs-panel',
+      nebenbei: (index) => {
+        const chip = chips[index];
+        if (!chip || chipleiste.scrollWidth <= chipleiste.clientWidth) { ersterLauf = false; return; }
+        // Ueber die Bildschirmlage gerechnet, nicht ueber offsetLeft — das
+        // bezieht sich auf den naechsten positionierten Vorfahren, nicht
+        // unbedingt auf die Leiste.
+        const versatz = chip.getBoundingClientRect().left - chipleiste.getBoundingClientRect().left;
+        const ziel = chipleiste.scrollLeft + versatz - (chipleiste.clientWidth - chip.offsetWidth) / 2;
+        chipleiste.scrollTo({
+          left: Math.max(0, ziel),
+          behavior: ersterLauf || bewegungArm.matches ? 'auto' : 'smooth',
+        });
+        ersterLauf = false;
+      },
     });
   }
 

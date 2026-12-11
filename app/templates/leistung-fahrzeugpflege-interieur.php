@@ -208,7 +208,7 @@ partial('kopf', [
       <p><?= h(get($seite, 'preis.text')) ?></p>
     </div>
     <div class="preis-knoepfe">
-      <?php partial('anruf-knoepfe', ['groesse' => 'kompakt', 'anruf_klasse' => 'btn-black']); ?>
+      <?php partial('anruf-knoepfe', ['groesse' => 'kompakt', 'anruf_klasse' => 'btn-black', 'zweit' => 'mail', 'betreff' => $leistung['titel']]); ?>
     </div>
   </div>
 </section>
@@ -220,9 +220,6 @@ partial('kopf', [
       <div class="faq-intro">
         <div class="kicker"><?= swash() ?><span class="label"><?= h(get($seite, 'faq.kicker')) ?></span></div>
         <h2><?= h(get($seite, 'faq.titel')) ?></h2>
-        <p class="faq-hinweis">
-          <?= h(get($seite, 'faq.hinweis_vor')) ?><a href="<?= attr(anruf()['ziel']) ?>"><?= h(anruf()['anzeige']) ?></a>
-        </p>
       </div>
       <div class="faq-liste">
         <?php foreach (get($seite, 'faq.fragen', []) as $i => $f): ?>

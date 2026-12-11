@@ -80,7 +80,8 @@
             "belegt": true,
             "stand": "2026-11"
         },
-        "google_profil_url": "https://share.google/9aGgJZc8acsdxbPXd"
+        "google_profil_url": "https://share.google/9aGgJZc8acsdxbPXd",
+        "google_bewertungen_url": ""
     },
     "_navigation_hinweis": "Vier Punkte statt fuenf, nach dem zweiten Design-Bundle. 'Ergebnisse' und 'Ablauf' waren reine Sprungmarken auf der Startseite — sie zeigten auf dieselbe URL und vererbten nichts, verbrauchten aber zwei von fuenf seitenweiten Navigationsplaetzen. 'Kontakt' fehlte bisher ganz; der rote Knopf fuehrt zwar dorthin, heisst aber 'Termin anfragen'.",
     "navigation": [
