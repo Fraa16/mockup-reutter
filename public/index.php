@@ -87,13 +87,23 @@ if ($pfad === '/sitemap.xml/' || $pfad === '/robots.txt/') {
         exit("User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /danke/\n\nSitemap: " . absolut('/sitemap.xml') . "\n");
     }
 
+    /* Seit Dezember 2026: lastmod aus den Inhaltsdateien und die Fotos jeder
+       Seite (Bilder-Sitemap). <priority> ist entfallen — Google wertet es
+       nicht aus, und ein Feld, das nichts bewirkt, verleitet nur zum Pflegen. */
     header('Content-Type: application/xml; charset=utf-8');
+    $x = static fn (string $t): string => htmlspecialchars($t, ENT_XML1 | ENT_QUOTES, 'UTF-8');
     echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
-    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+       . ' xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">' . "\n";
     foreach (seo_seitenliste() as $eintrag) {
         echo "  <url>\n";
-        echo '    <loc>' . htmlspecialchars(absolut($eintrag['pfad']), ENT_XML1) . "</loc>\n";
-        echo '    <priority>' . $eintrag['prio'] . "</priority>\n";
+        echo '    <loc>' . $x(absolut($eintrag['pfad'])) . "</loc>\n";
+        if (($datum = seo_lastmod($eintrag['inhalt'])) !== '') {
+            echo '    <lastmod>' . $datum . "</lastmod>\n";
+        }
+        foreach (seo_bilder($eintrag['inhalt']) as $bild) {
+            echo '    <image:image><image:loc>' . $x($bild) . "</image:loc></image:image>\n";
+        }
         echo "  </url>\n";
     }
     echo '</urlset>' . "\n";
