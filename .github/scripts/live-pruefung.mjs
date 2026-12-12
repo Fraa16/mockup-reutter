@@ -17,14 +17,14 @@
  *   - PHP-Warnungen im Seitentext
  *   - auf der Startseite: Marker, die nicht auf dem Foto stehen
  *
- * Aufruf:  node .github/scripts/live-pruefung.mjs https://smartrepair-reutter.de
+ * Aufruf:  node .github/scripts/live-pruefung.mjs https://www.smartrepair-reutter.de
  * Ergebnis steht im Protokoll und in der Zusammenfassung des Laufs.
  * Der Lauf schlaegt fehl, sobald etwas gefunden wird.
  */
 import { chromium, request } from 'playwright';
 import { appendFileSync, readFileSync } from 'node:fs';
 
-const basis = (process.argv[2] || 'https://smartrepair-reutter.de').replace(/\/+$/, '');
+const basis = (process.argv[2] || 'https://www.smartrepair-reutter.de').replace(/\/+$/, '');
 
 const breiten = [
   { name: 'Desktop', viewport: { width: 1440, height: 900 } },
