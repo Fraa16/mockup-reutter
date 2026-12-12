@@ -283,22 +283,82 @@ function seo_jsonld_ausgeben(array ...$bloecke): string
  */
 function seo_seitenliste(): array
 {
+    /* „inhalt" nennt die Inhaltsdateien, aus denen die Seite besteht. Daraus
+       kommen das Aenderungsdatum (lastmod) und die Bilder der Sitemap. */
     $seiten = [
-        ['pfad' => '/',             'prio' => '1.0'],
-        ['pfad' => '/leistungen/',  'prio' => '0.9'],
-        ['pfad' => '/galerie/',     'prio' => '0.7'],
-        ['pfad' => '/kontakt/',     'prio' => '0.8'],
+        ['pfad' => '/',             'inhalt' => ['home', 'leistungen']],
+        ['pfad' => '/leistungen/',  'inhalt' => ['leistungen-hub', 'leistungen']],
+        ['pfad' => '/galerie/',     'inhalt' => ['galerie']],
+        ['pfad' => '/kontakt/',     'inhalt' => ['kontakt']],
     ];
 
     foreach (leistungen_mit_seite() as $l) {
-        $seiten[] = ['pfad' => '/leistungen/' . $l['slug'] . '/', 'prio' => '0.9'];
+        $seiten[] = ['pfad' => '/leistungen/' . $l['slug'] . '/', 'inhalt' => ['leistung-' . $l['slug']]];
     }
 
     foreach (['impressum', 'datenschutz', 'agb', 'widerruf'] as $recht) {
-        $seiten[] = ['pfad' => '/' . $recht . '/', 'prio' => '0.3'];
+        $seiten[] = ['pfad' => '/' . $recht . '/', 'inhalt' => [$recht]];
     }
 
     // /danke/ steht bewusst nicht drin: die Seite ergibt nur nach einer
     // abgeschickten Anfrage Sinn und hat allein keinen Wert.
     return $seiten;
+}
+
+/**
+ * Wann der Inhalt einer Seite zuletzt geaendert wurde, als JJJJ-MM-TT.
+ *
+ * Gemessen an den Inhaltsdateien, nicht am Code: Die Automatik laedt Code bei
+ * jedem Lauf neu hoch, ein Datum daraus stuende bei allen Seiten auf „heute"
+ * — und ein lastmod, das immer neu ist, lernt Google zu ignorieren. Die
+ * Inhaltsdateien aendern sich nur, wenn sich am Text etwas aendert, ob ueber
+ * das Panel oder ueber den Abgleich.
+ *
+ * @param list<string> $inhalte
+ */
+function seo_lastmod(array $inhalte): string
+{
+    $zeit = 0;
+    foreach ($inhalte as $name) {
+        $datei = DATA_ROOT . '/content/' . $name . '.json';
+        if (is_file($datei)) {
+            $zeit = max($zeit, (int) filemtime($datei));
+        }
+    }
+
+    return $zeit > 0 ? date('Y-m-d', $zeit) : '';
+}
+
+/**
+ * Die Fotos einer Seite fuer die Bilder-Sitemap: jeder Bildname aus ihren
+ * Inhaltsdateien, der als Datei in uploads/ liegt. Hilft der Bildersuche —
+ * bei einer Werkstatt sind die Fotos der Arbeit oft der erste Eindruck.
+ *
+ * @param list<string> $inhalte
+ * @return list<string> absolute Adressen
+ */
+function seo_bilder(array $inhalte): array
+{
+    $namen = [];
+    $sammle = static function (mixed $wert) use (&$sammle, &$namen): void {
+        if (is_array($wert)) {
+            foreach ($wert as $v) {
+                $sammle($v);
+            }
+        } elseif (is_string($wert) && preg_match('/^[a-z0-9][a-z0-9._-]*\.(webp|jpe?g|png)$/i', basename($wert))) {
+            $namen[basename($wert)] = true;
+        }
+    };
+    foreach ($inhalte as $name) {
+        $sammle(content($name));
+    }
+
+    $adressen = [];
+    foreach (array_keys($namen) as $datei) {
+        if (is_file(PUBLIC_ROOT . '/uploads/' . $datei)) {
+            $adressen[] = absolut(upload($datei));
+        }
+    }
+
+    return array_slice($adressen, 0, 1000);   // Obergrenze je Adresse laut Google
 }

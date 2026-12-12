@@ -107,6 +107,14 @@ jobs:
           else
             echo "  ok  robots.txt gibt frei"
           fi
+          sitemap=$(curl -s --max-time 20 "$ziel/sitemap.xml")
+          seiten=$(grep -c '<loc>' <<<"$sitemap" || true)
+          fremd=$(grep -o '<loc>[^<]*' <<<"$sitemap" | grep -vc "<loc>$ziel/" || true)
+          if [ "${seiten:-0}" -lt 15 ] || [ "${fremd:-0}" -gt 0 ]; then
+            echo "::error::sitemap.xml: $seiten Seiten, $fremd mit falscher Adresse (erwartet mind. 15, alle unter $ziel)."; fehler=1
+          else
+            echo "  ok  sitemap.xml mit $seiten Seiten, alle unter $ziel"
+          fi
           if curl -s --max-time 20 "$ziel/" | grep -qi 'noindex'; then
             echo "::error::Die Startseite traegt noch noindex."; fehler=1
           else
