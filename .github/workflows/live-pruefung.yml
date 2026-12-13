@@ -71,11 +71,18 @@ jobs:
             exit 0
           fi
           ziel=https://www.smartrepair-reutter.de
+          googlebot='Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)'
           fehler=0
+          echo "Kopfzeilen der alten Startseite, wie Google sie sieht:"
+          curl -sS -I --max-time 20 -A "$googlebot" http://clean-box.eu/ || echo "  (keine Antwort: $?)"
+          curl -sS -I --max-time 20 -A "$googlebot" http://clean-box.eu/robots.txt | head -5 || true
           pruefe() {
             local alt="$1" soll="$2"
             local antwort code wohin
-            antwort=$(curl -s -o /dev/null --max-time 20 -w '%{http_code} %{redirect_url}' "$alt") || antwort="000 -"
+            # Mit der Kennung des Googlebots: Die Adressaenderung in der Search
+            # Console scheiterte am 13.12.2026 mit „Seite konnte nicht abgerufen
+            # werden" — geprueft wird deshalb so, wie Google fragt.
+            antwort=$(curl -s -o /dev/null --max-time 20 -A "$googlebot" -w '%{http_code} %{redirect_url}' "$alt") || antwort="000 -"
             code=${antwort%% *}; wohin=${antwort#* }
             if [ "$code" != "301" ] || [ "$wohin" != "$soll" ]; then
               echo "::error::$alt -> $code $wohin (erwartet 301 -> $soll)"; fehler=1; return
@@ -86,6 +93,8 @@ jobs:
             fi
             echo "  ok  $alt -> $soll"
           }
+          pruefe http://clean-box.eu/                                       $ziel/
+          pruefe https://clean-box.eu/                                      $ziel/
           pruefe http://www.clean-box.eu/                                   $ziel/
           pruefe http://clean-box.eu/fahrzeugpflege_interieur.html          $ziel/leistungen/fahrzeugpflege-interieur/
           pruefe http://www.clean-box.eu/agb.html                           $ziel/agb/
