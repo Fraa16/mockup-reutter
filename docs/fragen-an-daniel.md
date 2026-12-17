@@ -40,6 +40,11 @@ Jeder Knopf der Seite wählt jetzt die Mobilnummer, daneben steht WhatsApp.
 noch ganz unten auf der Kontaktseite (mit Telefon als Pflichtfeld), und die
 E-Mail-Adresse erscheint nur noch in Impressum und Datenschutzerklärung.
 
+Nachgezogen im Dezember 2026: Die E-Mail-Adresse steht wieder im Fuß jeder
+Seite und oben auf der Kontaktseite unter den beiden Nummern. Dazu korrigiert:
+Der Werkstatt-Link wählte `+4971182859400` (eine 0 zu viel, so schon im
+Design-Entwurf), richtig ist `+497118285940`.
+
 ### Zu C3 — was aus den alten Texten wirklich brauchbar ist
 
 **Übernommen sind die Entscheidungen, nicht der Text:**
