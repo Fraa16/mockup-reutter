@@ -218,7 +218,6 @@ img{max-width:100%;display:block}
    ========================================================================== */
 @keyframes rvUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes rvIn{from{opacity:0}to{opacity:1}}
-@keyframes par{from{transform:translateY(-4%) scale(1.06)}to{transform:translateY(4%) scale(1.06)}}
 @keyframes pulse{0%{opacity:.55;transform:scale(1)}70%{opacity:0;transform:scale(2.1)}100%{opacity:0;transform:scale(2.1)}}
 
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -624,10 +623,9 @@ html:has(body.nav-offen){overflow:hidden}
    ========================================================================== */
 .hero{position:relative;overflow:hidden;background:var(--black)}
 .hero .parallax-frame{position:absolute;inset:0;overflow:hidden}
-.hero .parallax-layer{
-  position:absolute;inset:-6% 0;
-  animation:par 18s ease-in-out infinite alternate;
-}
+/* Das Foto steht still. Bis Dezember 2026 schwebte es langsam auf und ab;
+   das ist auf Wunsch von Francesco entfallen. */
+.hero .parallax-layer{position:absolute;inset:0}
 .hero .parallax-layer .img-placeholder{border:0}
 .hero .scrim{
   position:absolute;inset:0;pointer-events:none;
@@ -960,28 +958,45 @@ a.bewertungs-siegel:hover{transform:rotate(-6deg) scale(1.05)}
 a.bewertungs-siegel:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:50%}
 @keyframes siegelDreh{to{transform:rotate(360deg)}}
 
-/* Im Kopf der Startseite klebt es schraeg an der oberen rechten Ecke des
-   Kennzahlenkastens. */
-.hero-stats{position:relative}
+/* Im Kopf der Startseite: die Jahre im Handwerk als grosse Konturzahl frei
+   auf dem Foto, ohne Kasten. Das Siegel klebt schraeg ueber der „1" — die
+   Ueberlappung ist gewollt (Francesco). Gesetzt wird es von links, damit der
+   Abstand zur Zahl auf jeder Breite gleich bleibt. */
+.hero-stats.ist-plakette{
+  position:relative;display:block;background:none;border:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.hero-stats.ist-plakette .stat-jahre{background:none;padding:0}
+.hero-stats.ist-plakette .stat-jahre .value{
+  font-size:230px;line-height:.74;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.92);
+}
+.hero-stats.ist-plakette .stat-jahre .label{
+  display:flex;align-items:center;gap:12px;margin-top:26px;
+  font:600 13px/1 var(--font-body);letter-spacing:.22em;color:#fff;
+  text-shadow:0 2px 14px rgba(0,0,0,.7);
+}
+.hero-stats.ist-plakette .stat-jahre .label .swash{width:16px;height:8px;flex:none}
 .bewertungs-siegel.ist-hero{
-  position:absolute;z-index:2;top:-88px;right:-44px;width:168px;height:168px;
+  position:absolute;z-index:2;top:12px;left:158px;width:150px;height:150px;
   transform:rotate(-9deg);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));
 }
-/* .hero schneidet ab (overflow:hidden) — je schmaler der Rand neben dem
-   Kasten, desto weiter rueckt das Siegel nach innen. */
+a.bewertungs-siegel.ist-hero:hover{transform:rotate(-15deg) scale(1.05)}
+/* Bis 1200 px ist die rechte Spalte nur 300 px breit — Zahl und Siegel
+   werden kleiner, damit das Siegel nicht an den Bildrand stoesst. */
 @media (max-width: 1200px){
-  .bewertungs-siegel.ist-hero{top:-78px;right:-18px;width:150px;height:150px}
+  .hero-stats.ist-plakette .stat-jahre .value{font-size:180px}
+  .bewertungs-siegel.ist-hero{top:6px;left:128px;width:132px;height:132px}
 }
 @media (max-width: 980px){
-  .bewertungs-siegel.ist-hero{top:-74px;right:-6px;width:138px;height:138px}
-  .hero-stats{margin-top:34px}
+  .hero-stats.ist-plakette .stat-jahre .value{font-size:170px}
+  .bewertungs-siegel.ist-hero{top:4px;left:124px;width:132px;height:132px}
 }
 @media (max-width: 640px){
-  .bewertungs-siegel.ist-hero{top:-66px;right:8px;width:124px;height:124px}
-  .hero-stats{margin-top:40px}
+  .hero-stats.ist-plakette .stat-jahre .value{font-size:150px}
+  .bewertungs-siegel.ist-hero{top:2px;left:112px;width:116px;height:116px}
   .reviews-head .bewertungs-siegel{width:124px;height:124px;margin-bottom:0}
 }
-a.bewertungs-siegel.ist-hero:hover{transform:rotate(-15deg) scale(1.05)}
 
 /* Die Kundenstimmen liegen auf einer Spur statt in einem festen Dreierraster.
    So koennen weitere Stimmen dazukommen, ohne dass der Fussbereich jeder Seite
@@ -1266,6 +1281,19 @@ a.karten-quelle:hover{color:var(--black);text-decoration:underline}
    Hotspot — alle sieben Panels liegen im HTML, nur eines ist sichtbar
    ========================================================================== */
 .hs-panel{display:flex;flex-direction:column;flex:1}
+/* Am Desktop steht das Foto neben den Tafeln und ist so hoch wie die Zeile.
+   Richtete sich die Zeile nach der gerade sichtbaren Tafel, wuchs und
+   schrumpfte das Foto bei jedem Wechsel um bis zu 120 px — object-fit:cover
+   zoomte dabei sichtbar mit (Dezember 2026). Deshalb liegen alle Tafeln in
+   derselben Zelle; die verborgenen halten unsichtbar ihren Platz, die Zeile
+   ist immer so hoch wie die laengste. Unter 1200 px steht das Foto ueber den
+   Tafeln mit festem Seitenverhaeltnis und braucht das nicht. */
+@media (min-width: 1201px){
+  .hotspot-panel.ist-umschaltbar .hotspot-detail{display:grid;grid-template-columns:minmax(0,1fr)}
+  .hotspot-panel.ist-umschaltbar .hs-panel{grid-area:1 / 1}
+  /* !important gegen die allgemeine [hidden]-Regel oben; spezifischer, gilt also nur hier. */
+  .hotspot-panel.ist-umschaltbar .hs-panel[hidden]{display:flex !important;visibility:hidden}
+}
 .hotspot-detail .cta{flex-wrap:wrap}
 .hint-link{
   font:600 13.5px/1.4 var(--font-body);color:var(--gray-150);
@@ -3770,7 +3798,6 @@ a.recht-chip:hover{border-color:var(--red);color:#fff}
 
   /* Einblendungen beim Scrollen: Inhalt sofort da. */
   .rv,.rv-in{opacity:1;transform:none;transition:none}
-  .parallax-layer{animation:none !important}
 
   /* Die Anfrageleiste erscheint weiterhin, aber ohne die 0,35-s-Fahrt. */
   .sticky-bar{transition:none}

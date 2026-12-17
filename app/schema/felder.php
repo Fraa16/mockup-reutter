@@ -325,6 +325,23 @@ return [
                 ],
             ],
             [
+                'titel'   => 'Hagelschaden',
+                'hinweis' => 'Eigener Abschnitt direkt unter dem Kopfbild. Die ausführliche Seite dazu steht unter Leistungen. Überschrift leer lassen blendet den Abschnitt aus.',
+                'felder'  => [
+                    ['pfad' => 'hagel.kicker',    'typ' => 'text',       'label' => 'Zeile über der Überschrift'],
+                    ['pfad' => 'hagel.titel',     'typ' => 'text',       'label' => 'Überschrift'],
+                    ['pfad' => 'hagel.lead',      'typ' => 'mehrzeilig', 'label' => 'Einleitung'],
+                    ['pfad' => 'hagel.link_text', 'typ' => 'text',       'label' => 'Beschriftung des Verweises'],
+                    ['pfad' => 'hagel.bild',      'typ' => 'bild',       'label' => 'Foto unter dem Abschnitt', 'hilfe' => 'Breites Bild über die ganze Seitenbreite, im Querformat. Am besten ein Hagelschaden unter der Lampe. Leer lassen, dann entfällt es.'],
+                    ['pfad' => 'hagel.bild_alt',  'typ' => 'text',       'label' => 'Bildbeschreibung'],
+                    ['pfad' => 'hagel.punkte', 'typ' => 'liste', 'label' => 'Punkt', 'min' => 2, 'max' => 4,
+                     'subfelder' => [
+                        ['pfad' => 'titel', 'typ' => 'text',       'label' => 'Überschrift'],
+                        ['pfad' => 'text',  'typ' => 'mehrzeilig', 'label' => 'Beschreibung'],
+                     ]],
+                ],
+            ],
+            [
                 'titel'   => 'Transport & Abschleppdienst',
                 'hinweis' => 'Eigener Abschnitt hinter den Leistungen. Die ausführliche Seite dazu steht unter Leistungen.',
                 'felder'  => [

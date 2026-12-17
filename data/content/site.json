@@ -71,9 +71,9 @@
             "belegt": true
         },
         "google_bewertung": {
-            "wert": "4,9",
+            "wert": "5,0",
             "belegt": true,
-            "stand": "2026-11"
+            "stand": "2026-12"
         },
         "google_anzahl": {
             "wert": "300+",
@@ -140,7 +140,7 @@
             }
         ],
         "partner": {
-            "_hinweis": "Daniels Wunsch vom Dezember 2026: Partner und Freunde verlinken, unten im Fuss jeder Seite. Folientechnik Socha hat keine funktionierende Website (folientechnik-socha.de leitet auf eine Seite mit Serverfehler), deshalb fuehrt der Link zum Google-Eintrag.",
+            "_hinweis": "Daniels Wunsch vom Dezember 2026: Partner und Freunde verlinken, unten im Fuss jeder Seite. Folientechnik Socha hat keine funktionierende Website (folientechnik-socha.de leitet auf eine Seite mit Serverfehler), deshalb fuehrt der Link zum Google-Eintrag. Chatifa steht immer als Letztes, das sortiert fuss.php so, egal wo der Eintrag hier steht.",
             "titel": "Partner und Freunde",
             "eintraege": [
                 {
@@ -162,6 +162,10 @@
                 {
                     "name": "Folientechnik Socha",
                     "adresse": "https://www.google.com/maps/search/?api=1&query=Folientechnik%20Socha%20Besigheim"
+                },
+                {
+                    "name": "elfermotors",
+                    "adresse": "https://elfermotors.de/"
                 },
                 {
                     "name": "Chatifa",
