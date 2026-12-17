@@ -885,4 +885,33 @@
       reveals.forEach((el) => el.classList.add('is-visible'));
     }
   }
+  /* ---------------------------------------------------------------------
+     Urlaubsfenster — steht nur im Urlaubszeitraum im HTML (kopf.php).
+
+     Einmal pro Urlaub und Browser: Wer es geschlossen hat, sieht es auf der
+     naechsten Unterseite nicht wieder. Die Kennung im data-Attribut aendert
+     sich mit dem Zeitraum, beim naechsten Urlaub erscheint es also wieder.
+     Ist der Speicher gesperrt (privates Fenster), erscheint es eben auf
+     jeder Seite — lieber zu oft als gar nicht.
+     --------------------------------------------------------------------- */
+  const urlaub = document.getElementById('urlaub-popup');
+  if (urlaub && typeof urlaub.showModal === 'function') {
+    const schluessel = 'reutter-urlaub';
+    const kennung = urlaub.dataset.kennung || '';
+    let gesehen = false;
+    try { gesehen = localStorage.getItem(schluessel) === kennung; } catch (e) { /* gesperrt */ }
+
+    if (!gesehen) {
+      urlaub.addEventListener('close', () => {
+        try { localStorage.setItem(schluessel, kennung); } catch (e) { /* gesperrt */ }
+      });
+      // Ein Klick auf den abgedunkelten Rand schliesst ebenfalls. Das Fenster
+      // selbst hat keinen Innenabstand — trifft der Klick den <dialog>
+      // direkt, lag er also ausserhalb des Inhalts.
+      urlaub.addEventListener('click', (e) => {
+        if (e.target === urlaub) urlaub.close('rand');
+      });
+      urlaub.showModal();
+    }
+  }
 })();

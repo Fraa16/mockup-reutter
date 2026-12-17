@@ -231,6 +231,16 @@ return [
                 ],
             ],
             [
+                'titel'   => 'Urlaubshinweis',
+                'hinweis' => 'Ein Fenster, das sich beim Aufruf der Website öffnet — für jeden Besucher einmal, nicht auf jeder Unterseite neu. Es erscheint zum Zeitpunkt „Anzeigen ab" von selbst und ist zum Zeitpunkt „Ausblenden ab" von selbst wieder weg. Gerechnet wird in deutscher Zeit. Wenn ein Datum falsch geschrieben ist, bleibt das Fenster aus.',
+                'felder'  => [
+                    ['pfad' => 'urlaub.titel', 'typ' => 'text', 'label' => 'Überschrift', 'hilfe' => 'z. B. Betriebsurlaub vom 28. Dezember bis 12. Januar.'],
+                    ['pfad' => 'urlaub.text',  'typ' => 'text', 'label' => 'Text darunter', 'hilfe' => 'z. B. Ab dem 13. Januar sind wir wieder für Sie da. Darf leer bleiben.'],
+                    ['pfad' => 'urlaub.ab',    'typ' => 'text', 'label' => 'Anzeigen ab', 'hilfe' => 'Genau so schreiben: TT.MM.JJJJ HH:MM, z. B. 27.12.2026 18:00'],
+                    ['pfad' => 'urlaub.bis',   'typ' => 'text', 'label' => 'Ausblenden ab', 'hilfe' => 'Der erste Arbeitstag um 00:00, z. B. 13.01.2027 00:00. Ab dann ist das Fenster weg.'],
+                ],
+            ],
+            [
                 'titel'  => 'Kennzahlen',
                 'hinweis' => 'Diese Zahlen stehen groß auf der Startseite. Bitte nur eintragen, was sich belegen lässt — erfundene Bewertungen sind abmahnfähig.',
                 'felder' => [
@@ -281,7 +291,7 @@ return [
                      'subfelder' => [
                         ['pfad' => 'name',    'typ' => 'text', 'label' => 'Name', 'hilfe' => 'So wie er auf der Seite stehen soll, z. B. Getränke Keck'],
                         ['pfad' => 'adresse', 'typ' => 'text', 'label' => 'Website', 'hilfe' => 'Vollständig mit https://, z. B. https://www.getraenke-keck.de/'],
-                        ['pfad' => 'satz',    'typ' => 'text', 'label' => 'Satz dazu (freiwillig)', 'hilfe' => 'Steht klein und grau hinter dem Namen, z. B. Durchpoliert und abkassiert. Leer lassen, wenn keiner gewünscht ist.'],
+                        ['pfad' => 'satz',    'typ' => 'text', 'label' => 'Satz dazu (freiwillig)', 'hilfe' => 'Steht klein und grau hinter dem Namen, z. B. ein kurzer Slogan des Partners. Leer lassen, wenn keiner gewünscht ist.'],
                      ]],
                 ],
             ],

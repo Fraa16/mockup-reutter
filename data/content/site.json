@@ -54,6 +54,13 @@
         ],
         "hinweis": "In der Regel. Rufen Sie am besten eine Stunde vorher an, dann ist jemand da."
     },
+    "urlaub": {
+        "_hinweis": "Fenster beim Aufruf der Seite (einmal pro Besucher), nur im Zeitraum ab/bis (deutsche Zeit). Format TT.MM.JJJJ HH:MM. Ab dem Zeitpunkt in 'bis' ist es von selbst wieder weg. Erster Einsatz: Betriebsurlaub 28.12.2026 bis 12.01.2027, Daniels Wunsch.",
+        "titel": "Betriebsurlaub vom 28. Dezember bis 12. Januar.",
+        "text": "Ab dem 13. Januar sind wir wieder für Sie da.",
+        "ab": "27.12.2026 18:00",
+        "bis": "13.01.2027 00:00"
+    },
     "_einsatzgebiet_hinweis": "Korntal ergaenzt — der Standort des Betriebs gehoerte nicht zur Liste aus dem Mockup, die noch von der alten Stuttgarter Adresse ausging. Ein Betrieb, der seinen eigenen Ort nicht nennt, verschenkt genau die Suchanfragen, die am naechsten liegen.",
     "einsatzgebiet": [
         "Korntal",
@@ -140,7 +147,7 @@
             }
         ],
         "partner": {
-            "_hinweis": "Daniels Wunsch vom Dezember 2026: Partner und Freunde verlinken, unten im Fuss jeder Seite. Folientechnik Socha hat keine funktionierende Website (folientechnik-socha.de leitet auf eine Seite mit Serverfehler), deshalb fuehrt der Link zum Google-Eintrag. Chatifa steht immer an vorletzter Stelle (seit Dezember 2026, vorher ganz hinten), das sortiert fuss.php so, egal wo der Eintrag hier steht.",
+            "_hinweis": "Daniels Wunsch vom Dezember 2026: Partner und Freunde verlinken, unten im Fuss jeder Seite. Folientechnik Socha hat keine funktionierende Website (folientechnik-socha.de leitet auf eine Seite mit Serverfehler), deshalb fuehrt der Link zum Google-Eintrag. Chatifa steht immer als Letztes, das sortiert fuss.php so, egal wo der Eintrag hier steht.",
             "titel": "Partner und Freunde",
             "eintraege": [
                 {
@@ -172,13 +179,12 @@
                     "adresse": "https://zirpner-bst.de/STARTSEITE/"
                 },
                 {
-                    "name": "Chatifa",
-                    "adresse": "https://chatifa.de/"
+                    "name": "Fahrzeugpflege Faude",
+                    "adresse": "https://fahrzeugpflegefaude.de/"
                 },
                 {
-                    "name": "Fahrzeugpflege Faude",
-                    "adresse": "https://fahrzeugpflegefaude.de/",
-                    "satz": "Durchpoliert und abkassiert."
+                    "name": "Chatifa",
+                    "adresse": "https://chatifa.de/"
                 }
             ]
         }

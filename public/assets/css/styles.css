@@ -618,6 +618,43 @@ html:has(body.nav-offen){overflow:hidden}
 
 .kopf-abstand{height:var(--kopf-hoehe);flex:none}
 
+/* Urlaubshinweis: Fenster beim Aufruf der Seite, nur im Zeitraum aus den
+   Stammdaten (siehe urlaub_hinweis(), kopf.php, main.js). */
+.urlaub-popup{
+  width:min(480px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);
+  padding:0;border:0;border-top:5px solid var(--red);background:var(--white);color:var(--black);
+  box-shadow:0 34px 90px -24px rgba(0,0,0,.7);
+}
+.urlaub-popup::backdrop{background:rgba(10,11,13,.74);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.urlaub-popup[open]{animation:urlaubAuf .4s cubic-bezier(.2,.7,.2,1) both}
+.urlaub-popup[open]::backdrop{animation:rvIn .3s both}
+@keyframes urlaubAuf{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.urlaub-popup-inhalt{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 40px 38px}
+.urlaub-icon{
+  display:grid;place-items:center;width:68px;height:68px;border-radius:50%;margin-bottom:22px;
+  background:var(--red);color:#fff;box-shadow:0 14px 30px -12px rgba(216,13,24,.8);
+}
+.urlaub-icon .icon{width:32px;height:32px}
+.urlaub-popup h2{margin:0;font:800 27px/1.15 var(--font-display);letter-spacing:-.015em;text-wrap:balance}
+.urlaub-popup p{margin:12px 0 0;font:500 17px/1.5 var(--font-body);color:var(--grau-auf-hell)}
+.urlaub-popup .btn-red{margin-top:28px;min-width:210px;justify-content:center}
+.urlaub-popup .btn-red:hover{background:var(--red-hover)}
+.urlaub-schliessen{
+  position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;
+  background:none;border:0;cursor:pointer;color:var(--grau-auf-hell);transition:color .18s;
+}
+.urlaub-schliessen:hover{color:var(--black)}
+.urlaub-schliessen .icon{width:22px;height:22px}
+.urlaub-popup button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (max-width: 640px){
+  .urlaub-popup-inhalt{padding:40px 22px 26px}
+  .urlaub-icon{width:58px;height:58px;margin-bottom:18px}
+  .urlaub-icon .icon{width:28px;height:28px}
+  .urlaub-popup h2{font-size:23px}
+  .urlaub-popup p{font-size:16px}
+  .urlaub-popup .btn-red{align-self:stretch}
+}
+
 /* ==========================================================================
    Hero
    ========================================================================== */
@@ -1195,7 +1232,7 @@ a.karten-quelle:hover{color:var(--black);text-decoration:underline}
 .partner-links{display:flex;flex-wrap:wrap;gap:10px 32px}
 .partner-links a{font:500 15px/1.3 var(--font-body);color:var(--gray-150)}
 .partner-links a:hover{color:#fff}
-/* Optionaler Satz hinter dem Namen (Panel: „Satz dazu"), z. B. bei Faude. */
+/* Optionaler Satz hinter dem Namen (Panel: „Satz dazu"). */
 .partner-links .partner-satz{font-size:13.5px;color:var(--gray-500);margin-left:4px}
 .partner-links a:hover .partner-satz{color:var(--gray-350)}
 .footer-bottom{
