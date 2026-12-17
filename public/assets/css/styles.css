@@ -618,6 +618,25 @@ html:has(body.nav-offen){overflow:hidden}
 
 .kopf-abstand{height:var(--kopf-hoehe);flex:none}
 
+/* Urlaubshinweis: rote Leiste direkt unter dem fixierten Kopf, nur im
+   Zeitraum aus den Stammdaten (siehe urlaub_hinweis() und kopf.php). */
+.urlaub-hinweis{background:var(--red);color:#fff}
+.urlaub-hinweis .wrap{display:flex;align-items:center;gap:16px;padding-top:15px;padding-bottom:15px}
+.urlaub-icon{
+  flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.16);color:#fff;
+}
+.urlaub-icon .icon{width:20px;height:20px}
+.urlaub-hinweis p{margin:0;font:500 16px/1.45 var(--font-body)}
+.urlaub-hinweis strong{font:700 16px/1.45 var(--font-display);letter-spacing:.02em;margin-right:4px}
+@media (max-width: 640px){
+  .urlaub-hinweis .wrap{align-items:flex-start;gap:12px;padding-top:13px;padding-bottom:14px}
+  .urlaub-icon{width:34px;height:34px}
+  .urlaub-icon .icon{width:18px;height:18px}
+  .urlaub-hinweis p{font-size:15px}
+  .urlaub-hinweis strong{display:block;font-size:15px;margin:0 0 2px}
+}
+
 /* ==========================================================================
    Hero
    ========================================================================== */

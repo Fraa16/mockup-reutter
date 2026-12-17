@@ -169,3 +169,16 @@ $werkstatt    = festnetz();
 <div class="kopf-abstand" aria-hidden="true"></div>
 
 <main id="inhalt">
+<?php /* Urlaubshinweis: steht nur im Zeitraum aus den Stammdaten da und ist
+        danach von selbst weg (urlaub_hinweis()). Als erstes Element im
+        <main>, damit „Zum Inhalt springen" ihn nicht ueberspringt. Er laeuft
+        mit dem Inhalt — in den fixierten Kopf gehoert er nicht, dessen Hoehe
+        steckt an zu vielen Stellen. */ ?>
+<?php if (($urlaub = urlaub_hinweis()) !== null): ?>
+<section class="urlaub-hinweis" aria-label="Betriebsurlaub">
+  <div class="wrap">
+    <span class="urlaub-icon"><?= icon('kalender') ?></span>
+    <p><strong><?= h($urlaub['titel']) ?></strong><?php if ($urlaub['text'] !== ''): ?> <span><?= h($urlaub['text']) ?></span><?php endif; ?></p>
+  </div>
+</section>
+<?php endif; ?>

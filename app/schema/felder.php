@@ -231,6 +231,16 @@ return [
                 ],
             ],
             [
+                'titel'   => 'Urlaubshinweis',
+                'hinweis' => 'Rote Leiste oben auf jeder Seite. Sie erscheint zum Zeitpunkt „Anzeigen ab" von selbst und ist zum Zeitpunkt „Ausblenden ab" von selbst wieder weg. Gerechnet wird in deutscher Zeit. Wenn ein Datum falsch geschrieben ist, bleibt die Leiste aus.',
+                'felder'  => [
+                    ['pfad' => 'urlaub.titel', 'typ' => 'text', 'label' => 'Erste Zeile (fett)', 'hilfe' => 'z. B. Betriebsurlaub vom 28. Dezember bis 12. Januar.'],
+                    ['pfad' => 'urlaub.text',  'typ' => 'text', 'label' => 'Zweite Zeile', 'hilfe' => 'z. B. Ab dem 13. Januar sind wir wieder für Sie da. Darf leer bleiben.'],
+                    ['pfad' => 'urlaub.ab',    'typ' => 'text', 'label' => 'Anzeigen ab', 'hilfe' => 'Genau so schreiben: TT.MM.JJJJ HH:MM, z. B. 27.12.2026 18:00'],
+                    ['pfad' => 'urlaub.bis',   'typ' => 'text', 'label' => 'Ausblenden ab', 'hilfe' => 'Der erste Arbeitstag um 00:00, z. B. 13.01.2027 00:00. Ab dann ist die Leiste weg.'],
+                ],
+            ],
+            [
                 'titel'  => 'Kennzahlen',
                 'hinweis' => 'Diese Zahlen stehen groß auf der Startseite. Bitte nur eintragen, was sich belegen lässt — erfundene Bewertungen sind abmahnfähig.',
                 'felder' => [

@@ -45,6 +45,55 @@ function site(): array
 }
 
 /**
+ * Der Urlaubshinweis oben auf jeder Seite — aber nur im eingetragenen
+ * Zeitraum. So erscheint und verschwindet er von selbst, ohne dass jemand
+ * am Stichtag etwas umstellen muss.
+ *
+ * Gerechnet wird ausdruecklich in deutscher Zeit: Die Zeitzone des Servers
+ * ist nirgends festgelegt, und unter UTC kaeme „18 Uhr" eine Stunde zu spaet.
+ * Fehlt eine Angabe oder ist
+ * sie nicht im Format TT.MM.JJJJ HH:MM, bleibt der Hinweis aus — lieber
+ * kein Hinweis als einer, der nie wieder verschwindet.
+ *
+ * $jetzt nur fuer Tests. Lokal laesst sich ein Zeitpunkt auch ueber die
+ * Umgebungsvariable REUTTER_JETZT vorgeben (php -S, gleiches Format).
+ *
+ * @return array{titel:string,text:string}|null
+ */
+function urlaub_hinweis(?DateTimeImmutable $jetzt = null): ?array
+{
+    $zone = new DateTimeZone('Europe/Berlin');
+    $u    = (array) get(site(), 'urlaub', []);
+
+    $lesen = static function (mixed $wert) use ($zone): ?DateTimeImmutable {
+        $wert = trim((string) $wert);
+        $zeit = DateTimeImmutable::createFromFormat('!d.m.Y H:i', $wert, $zone);
+        // createFromFormat rechnet einen 31.02. still in den Maerz um — das
+        // waere ein Tippfehler, kein Datum.
+        return ($zeit !== false && $zeit->format('d.m.Y H:i') === $wert) ? $zeit : null;
+    };
+
+    $ab  = $lesen($u['ab'] ?? '');
+    $bis = $lesen($u['bis'] ?? '');
+    $titel = trim((string) ($u['titel'] ?? ''));
+    if ($ab === null || $bis === null || $titel === '') {
+        return null;
+    }
+
+    if ($jetzt === null) {
+        $vorgabe = getenv('REUTTER_JETZT');
+        $jetzt = (is_string($vorgabe) && $vorgabe !== '' ? $lesen($vorgabe) : null)
+            ?? new DateTimeImmutable('now', $zone);
+    }
+
+    if ($jetzt < $ab || $jetzt >= $bis) {
+        return null;
+    }
+
+    return ['titel' => $titel, 'text' => trim((string) ($u['text'] ?? ''))];
+}
+
+/**
  * Greift verschachtelt per Punktnotation zu und liefert einen Standardwert,
  * statt bei fehlenden Schluesseln eine Warnung zu werfen.
  *
