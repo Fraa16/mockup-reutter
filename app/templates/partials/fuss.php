@@ -102,6 +102,13 @@ $email            = (string) get($s, 'kontakt.email', '');
               && trim((string) ($p['name'] ?? '')) !== ''
               && preg_match('#^https?://#i', (string) ($p['adresse'] ?? '')) === 1
       ));
+      /* Chatifa (Webentwicklung) steht immer als Letztes — auch wenn im
+         Panel umsortiert oder spaeter ein Partner dahinter eingetragen wird. */
+      $istChatifa = static fn (array $p): bool => (bool) preg_match('#^https?://(www\.)?chatifa\.de(/|$)#i', trim((string) $p['adresse']));
+      $partner = array_merge(
+          array_values(array_filter($partner, static fn (array $p): bool => !$istChatifa($p))),
+          array_values(array_filter($partner, $istChatifa))
+      );
     ?>
     <?php if ($partner !== []): ?>
     <div class="footer-partner">
