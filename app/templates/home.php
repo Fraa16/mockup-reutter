@@ -68,18 +68,18 @@ partial('kopf', [
       </div>
       <p class="fineprint"><?= h(get($seite, 'hero.fineprint')) ?></p>
     </div>
-    <div class="hero-stats">
-      <?php /* Das Siegel klebt schraeg an der Ecke des Kastens — es ersetzt
-              die fruehere Zeile „5,0 ★★★★★ Google-Bewertungen". */ ?>
+    <?php /* Seit Dezember 2026 eine einzige Plakette: die Jahre im Handwerk,
+            gross, und das Bewertungssiegel schraeg an ihrer Ecke. Die zweite
+            Kachel „7 Leistungen, ein Ansprechpartner" ist entfallen — sie
+            sagte zu wenig (Francesco). */ ?>
+    <div class="hero-stats ist-plakette">
       <?php partial('bewertungs-siegel', ['klasse' => 'ist-hero']); ?>
-      <div class="stat">
+      <?php if ($jahre() !== ''): ?>
+      <div class="stat stat-jahre">
         <div class="value"><?= h($jahre()) ?></div>
-        <div class="label">Jahre im Handwerk</div>
+        <div class="label"><?= swash() ?><span>Jahre im Handwerk</span></div>
       </div>
-      <div class="stat">
-        <div class="value"><?= h(get($seite, 'hero.kachel_3.wert')) ?></div>
-        <div class="label"><?= h(get($seite, 'hero.kachel_3.label')) ?></div>
-      </div>
+      <?php endif; ?>
     </div>
   </div>
 </section>

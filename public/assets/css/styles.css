@@ -983,6 +983,41 @@ a.bewertungs-siegel:focus-visible{outline:2px solid var(--red);outline-offset:4p
 }
 a.bewertungs-siegel.ist-hero:hover{transform:rotate(-15deg) scale(1.05)}
 
+/* Plakette im Kopf der Startseite (seit Dezember 2026): nur noch die Jahre im
+   Handwerk, gross gesetzt, das Siegel schraeg an der oberen rechten Ecke.
+   Der Rahmen des alten Zweierkastens entfaellt; die Plakette traegt selbst
+   Glas, Rahmen und die rote Kante links wie die Akzentbalken der Seite. */
+.hero-stats.ist-plakette{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero-stats.ist-plakette .stat-jahre{
+  padding:44px 36px 36px 34px;background:rgba(10,11,13,.74);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--red);
+}
+.hero-stats.ist-plakette .stat-jahre .value{font-size:132px;line-height:.76;letter-spacing:-.055em}
+.hero-stats.ist-plakette .stat-jahre .label{
+  margin-top:22px;display:flex;align-items:center;gap:12px;
+  font:600 13px/1 var(--font-body);letter-spacing:.22em;color:#fff;
+}
+.hero-stats.ist-plakette .stat-jahre .label .swash{width:16px;height:8px;flex:none}
+.hero-stats.ist-plakette .bewertungs-siegel.ist-hero{top:-96px;right:-46px;width:184px;height:184px}
+@media (max-width: 1200px){
+  .hero-stats.ist-plakette .bewertungs-siegel.ist-hero{top:-84px;right:-18px;width:164px;height:164px}
+}
+@media (max-width: 980px){
+  .hero-stats.ist-plakette{margin-top:56px}
+  .hero-stats.ist-plakette .stat-jahre{padding:30px 28px 26px 26px}
+  .hero-stats.ist-plakette .stat-jahre .value{font-size:96px}
+  .hero-stats.ist-plakette .stat-jahre .label{margin-top:18px}
+  .hero-stats.ist-plakette .bewertungs-siegel.ist-hero{top:-62px;right:18px;width:150px;height:150px}
+}
+@media (max-width: 640px){
+  .hero-stats.ist-plakette{margin-top:44px}
+  .hero-stats.ist-plakette .stat-jahre{padding:26px 22px 22px 20px}
+  .hero-stats.ist-plakette .stat-jahre .value{font-size:84px}
+  .hero-stats.ist-plakette .stat-jahre .label{font-size:12px;letter-spacing:.18em}
+  .hero-stats.ist-plakette .bewertungs-siegel.ist-hero{top:-48px;right:12px;width:132px;height:132px}
+}
+
 /* Die Kundenstimmen liegen auf einer Spur statt in einem festen Dreierraster.
    So koennen weitere Stimmen dazukommen, ohne dass der Fussbereich jeder Seite
    mitwaechst. Wischen und Scrollen funktionieren allein hierueber — die
