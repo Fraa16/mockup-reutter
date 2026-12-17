@@ -102,13 +102,16 @@ $email            = (string) get($s, 'kontakt.email', '');
               && trim((string) ($p['name'] ?? '')) !== ''
               && preg_match('#^https?://#i', (string) ($p['adresse'] ?? '')) === 1
       ));
-      /* Chatifa (Webentwicklung) steht immer als Letztes — auch wenn im
-         Panel umsortiert oder spaeter ein Partner dahinter eingetragen wird. */
+      /* Chatifa (Webentwicklung) steht immer an vorletzter Stelle — auch wenn
+         im Panel umsortiert wird. Bis Dezember 2026 stand Chatifa ganz hinten;
+         seit Fahrzeugpflege Faude mit Satz dazukam, steht Faude am Ende, weil
+         Chatifa hinter dem zweizeiligen Eintrag verloren wirkte (Francesco). */
       $istChatifa = static fn (array $p): bool => (bool) preg_match('#^https?://(www\.)?chatifa\.de(/|$)#i', trim((string) $p['adresse']));
-      $partner = array_merge(
-          array_values(array_filter($partner, static fn (array $p): bool => !$istChatifa($p))),
-          array_values(array_filter($partner, $istChatifa))
-      );
+      $andere = array_values(array_filter($partner, static fn (array $p): bool => !$istChatifa($p)));
+      $chatifa = array_values(array_filter($partner, $istChatifa));
+      $partner = $andere === []
+          ? $chatifa
+          : array_merge(array_slice($andere, 0, -1), $chatifa, array_slice($andere, -1));
     ?>
     <?php if ($partner !== []): ?>
     <div class="footer-partner">
