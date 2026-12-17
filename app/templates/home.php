@@ -86,6 +86,43 @@ partial('kopf', [
 
 <?php partial('trust-strip', ['punkte' => $seite['trust']]); ?>
 
+<?php /* Hagelschaden — seit Dezember 2026 auf Daniels Wunsch hervorgehoben.
+        Gleicher Aufbau wie der Transport-Abschnitt weiter unten. Ohne
+        Ueberschrift im Panel entfaellt der ganze Abschnitt. */ ?>
+<?php if ((string) get($seite, 'hagel.titel', '') !== ''): ?>
+<!-- Hagelschaden -->
+<section class="section-white hagel-abschnitt">
+  <div class="wrap">
+    <div class="grenzen-grid">
+      <div class="grenzen-intro">
+        <div class="kicker"><?= swash() ?><span class="label"><?= h(get($seite, 'hagel.kicker')) ?></span></div>
+        <h2><?= h(get($seite, 'hagel.titel')) ?></h2>
+        <p><?= h(get($seite, 'hagel.lead')) ?></p>
+        <a class="karte-link" href="/leistungen/dellen-hagelschaden/">
+          <?= h(get($seite, 'hagel.link_text')) ?> <span aria-hidden="true">→</span>
+        </a>
+      </div>
+      <div class="grenzen-punkte">
+        <?php foreach (get($seite, 'hagel.punkte', []) as $p): ?>
+        <div class="grenzen-punkt">
+          <h3><?= h($p['titel']) ?></h3>
+          <p><?= h($p['text']) ?></p>
+        </div>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <?php if ((string) get($seite, 'hagel.bild', '') !== ''): ?>
+    <figure class="transport-bild">
+      <?= bild(get($seite, 'hagel.bild'), get($seite, 'hagel.bild_alt', ''), [
+          'class' => 'slot-img',
+          'sizes' => '(max-width: 1440px) 92vw, 1312px',
+      ]) ?>
+    </figure>
+    <?php endif; ?>
+  </div>
+</section>
+<?php endif; ?>
+
 <!-- Leistungen / Hotspot -->
 <section id="leistungen" class="section section-light">
   <div class="wrap">

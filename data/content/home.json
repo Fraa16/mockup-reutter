@@ -34,6 +34,25 @@
             "text": ""
         }
     ],
+    "hagel": {
+        "_hinweis": "Daniels Wunsch vom Dezember 2026: Hagelschaden besonders hervorheben. Steht direkt unter dem Kopfbild, vorerst ohne Foto: Es gibt noch kein echtes Hagelbild, und das Dellenfoto zeigt ausgebaute Teile im Hintergrund. Alle Aussagen stammen von der Hagelseite und sind dort bestaetigt (Technik 24.11.2026, Versicherung 04.09.2026).",
+        "kicker": "Hagelschaden",
+        "titel": "Hagelschaden-Reparatur ohne Lackieren.",
+        "lead": "Wir drücken die Dellen mit dem Hebelwerkzeug von innen heraus oder ziehen sie mit Klebetechnik von außen. Der Originallack bleibt drauf. In der Halle in Korntal oder mobil bei Ihnen.",
+        "link_text": "Zur Hagelschaden-Reparatur",
+        "bild": "",
+        "bild_alt": "",
+        "punkte": [
+            {
+                "titel": "Preis nach Begutachtung",
+                "text": "Einen Hagelschaden kann man aus Fotos nicht seriös schätzen. Die Begutachtung kostet nichts."
+            },
+            {
+                "titel": "Teilkasko",
+                "text": "Hagel zahlt meist die Teilkasko. Bei kleinen Schäden ist selbst zahlen oft günstiger. Das sagen wir Ihnen vorher."
+            }
+        ]
+    },
     "leistungen_sektion": {
         "kicker": "Leistungen",
         "titel": "Sagen Sie uns, wo es weh tut.",
