@@ -218,7 +218,6 @@ img{max-width:100%;display:block}
    ========================================================================== */
 @keyframes rvUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
 @keyframes rvIn{from{opacity:0}to{opacity:1}}
-@keyframes par{from{transform:translateY(-4%) scale(1.06)}to{transform:translateY(4%) scale(1.06)}}
 @keyframes pulse{0%{opacity:.55;transform:scale(1)}70%{opacity:0;transform:scale(2.1)}100%{opacity:0;transform:scale(2.1)}}
 
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -624,10 +623,9 @@ html:has(body.nav-offen){overflow:hidden}
    ========================================================================== */
 .hero{position:relative;overflow:hidden;background:var(--black)}
 .hero .parallax-frame{position:absolute;inset:0;overflow:hidden}
-.hero .parallax-layer{
-  position:absolute;inset:-6% 0;
-  animation:par 18s ease-in-out infinite alternate;
-}
+/* Das Foto steht still. Bis Dezember 2026 schwebte es langsam auf und ab;
+   das ist auf Wunsch von Francesco entfallen. */
+.hero .parallax-layer{position:absolute;inset:0}
 .hero .parallax-layer .img-placeholder{border:0}
 .hero .scrim{
   position:absolute;inset:0;pointer-events:none;
@@ -960,85 +958,43 @@ a.bewertungs-siegel:hover{transform:rotate(-6deg) scale(1.05)}
 a.bewertungs-siegel:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:50%}
 @keyframes siegelDreh{to{transform:rotate(360deg)}}
 
-/* Im Kopf der Startseite klebt es schraeg an der oberen rechten Ecke des
-   Kennzahlenkastens. */
-.hero-stats{position:relative}
-.bewertungs-siegel.ist-hero{
-  position:absolute;z-index:2;top:-88px;right:-44px;width:168px;height:168px;
-  transform:rotate(-9deg);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));
+/* Im Kopf der Startseite: die Jahre im Handwerk als grosse Konturzahl frei
+   auf dem Foto, ohne Kasten. Das Siegel steht schraeg rechts daneben. */
+.hero-stats.ist-plakette{
+  position:relative;display:block;background:none;border:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
 }
-/* .hero schneidet ab (overflow:hidden) — je schmaler der Rand neben dem
-   Kasten, desto weiter rueckt das Siegel nach innen. */
-@media (max-width: 1200px){
-  .bewertungs-siegel.ist-hero{top:-78px;right:-18px;width:150px;height:150px}
+.hero-stats.ist-plakette .stat-jahre{background:none;padding:0}
+.hero-stats.ist-plakette .stat-jahre .value{
+  font-size:230px;line-height:.74;letter-spacing:-.06em;
+  color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.92);
 }
-@media (max-width: 980px){
-  .bewertungs-siegel.ist-hero{top:-74px;right:-6px;width:138px;height:138px}
-  .hero-stats{margin-top:34px}
-}
-@media (max-width: 640px){
-  .bewertungs-siegel.ist-hero{top:-66px;right:8px;width:124px;height:124px}
-  .hero-stats{margin-top:40px}
-  .reviews-head .bewertungs-siegel{width:124px;height:124px;margin-bottom:0}
-}
-a.bewertungs-siegel.ist-hero:hover{transform:rotate(-15deg) scale(1.05)}
-
-/* ENTWURF: drei Varianten ohne Kasten (v-frei, v-kontur, v-band). */
-.hero-stats.ist-plakette{background:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none}
-.hero-stats.ist-plakette .stat-jahre{background:none;border:0;padding:0}
-.hero-stats.ist-plakette .stat-jahre .value{text-shadow:0 8px 40px rgba(0,0,0,.55)}
 .hero-stats.ist-plakette .stat-jahre .label{
-  display:flex;align-items:center;gap:12px;font:600 13px/1 var(--font-body);letter-spacing:.22em;color:#fff;
+  display:flex;align-items:center;gap:12px;margin-top:26px;
+  font:600 13px/1 var(--font-body);letter-spacing:.22em;color:#fff;
   text-shadow:0 2px 14px rgba(0,0,0,.7);
 }
 .hero-stats.ist-plakette .stat-jahre .label .swash{width:16px;height:8px;flex:none}
-.hero-stats.ist-plakette .bewertungs-siegel.ist-hero{position:relative;top:auto;right:auto}
-
-/* 1 — freistehend nebeneinander */
-.v-frei{flex-direction:row !important;align-items:center;gap:28px}
-.v-frei .bewertungs-siegel.ist-hero{width:150px;height:150px}
-.v-frei .stat-jahre{border-left:2px solid var(--red) !important;padding-left:26px !important}
-.v-frei .stat-jahre .value{font-size:100px;line-height:.78;letter-spacing:-.055em}
-.v-frei .stat-jahre .label{margin-top:16px;font-size:12px !important;letter-spacing:.2em !important}
-.v-frei .stat-jahre .label .swash{display:none}
-
-/* 2 — Konturzahl, Siegel darueber */
-.v-kontur{display:block !important;position:relative}
-.v-kontur .stat-jahre .value{
-  font-size:230px;line-height:.74;letter-spacing:-.06em;color:transparent;
-  -webkit-text-stroke:2px rgba(255,255,255,.92);text-shadow:none;
+.bewertungs-siegel.ist-hero{
+  position:absolute;z-index:2;top:34px;right:-30px;width:150px;height:150px;
+  transform:rotate(-9deg);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));
 }
-.v-kontur .stat-jahre .label{margin-top:26px}
-.v-kontur .bewertungs-siegel.ist-hero{position:absolute !important;right:-30px !important;top:34px !important;width:150px;height:150px}
-
-/* 3 — Siegel mit Band */
-.v-band{align-items:flex-start}
-.v-band .bewertungs-siegel.ist-hero{width:196px;height:196px;margin:0 0 -30px 30px;z-index:2}
-.v-band .stat-jahre{
-  position:relative;z-index:3;display:flex;align-items:center;gap:14px;
-  background:var(--red) !important;padding:16px 34px 16px 30px !important;
-  clip-path:polygon(16px 0,100% 0,calc(100% - 16px) 100%,0 100%);
-  box-shadow:0 18px 44px -18px rgba(216,13,24,.75);
+a.bewertungs-siegel.ist-hero:hover{transform:rotate(-15deg) scale(1.05)}
+/* Bis 1200 px ist die rechte Spalte nur 300 px breit — Zahl und Siegel
+   ruecken zusammen, damit das Siegel weder die „1" noch den Bildrand trifft. */
+@media (max-width: 1200px){
+  .hero-stats.ist-plakette .stat-jahre .value{font-size:180px}
+  .bewertungs-siegel.ist-hero{top:12px;right:-6px;width:132px;height:132px}
 }
-.v-band .stat-jahre .value{font-size:46px;line-height:1;text-shadow:none}
-.v-band .stat-jahre .label{text-shadow:none}
-.v-band .stat-jahre .label .swash{display:none}
 @media (max-width: 980px){
-  .hero-stats.v-frei .stat-jahre .value{font-size:84px}
-  .hero-stats.v-frei .stat-jahre .label{font-size:11px}
-  .hero-stats.v-kontur .stat-jahre .value{font-size:170px}
-  .hero-stats.v-kontur .bewertungs-siegel.ist-hero{right:0 !important;top:6px !important;width:132px;height:132px}
-  .hero-stats.v-band .stat-jahre .value{font-size:40px}
-  .hero-stats.v-band .stat-jahre .label{font-size:11px}
+  .hero-stats.ist-plakette .stat-jahre .value{font-size:170px}
+  /* Einspaltig steht die Zahl links — das Siegel bleibt dicht an der „1". */
+  .bewertungs-siegel.ist-hero{top:6px;right:auto;left:168px;width:132px;height:132px}
 }
 @media (max-width: 640px){
-  .hero-stats.v-frei{gap:20px}
-  .hero-stats.v-frei .bewertungs-siegel.ist-hero{width:124px;height:124px}
-  .hero-stats.v-frei .stat-jahre{padding-left:20px !important}
-  .hero-stats.v-frei .stat-jahre .value{font-size:72px}
-  .hero-stats.v-kontur .stat-jahre .value{font-size:150px}
-  .hero-stats.v-kontur .bewertungs-siegel.ist-hero{width:116px;height:116px}
-  .hero-stats.v-band .bewertungs-siegel.ist-hero{width:164px;height:164px;margin-left:24px}
+  .hero-stats.ist-plakette .stat-jahre .value{font-size:150px}
+  .bewertungs-siegel.ist-hero{left:148px;width:116px;height:116px}
+  .reviews-head .bewertungs-siegel{width:124px;height:124px;margin-bottom:0}
 }
 
 /* Die Kundenstimmen liegen auf einer Spur statt in einem festen Dreierraster.
@@ -3841,7 +3797,6 @@ a.recht-chip:hover{border-color:var(--red);color:#fff}
 
   /* Einblendungen beim Scrollen: Inhalt sofort da. */
   .rv,.rv-in{opacity:1;transform:none;transition:none}
-  .parallax-layer{animation:none !important}
 
   /* Die Anfrageleiste erscheint weiterhin, aber ohne die 0,35-s-Fahrt. */
   .sticky-bar{transition:none}

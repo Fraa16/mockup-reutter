@@ -68,11 +68,11 @@ partial('kopf', [
       </div>
       <p class="fineprint"><?= h(get($seite, 'hero.fineprint')) ?></p>
     </div>
-    <?php /* Seit Dezember 2026 eine einzige Plakette: die Jahre im Handwerk,
-            gross, und das Bewertungssiegel schraeg an ihrer Ecke. Die zweite
+    <?php /* Seit Dezember 2026 ohne Kasten: die Jahre im Handwerk als grosse
+            Konturzahl, das Bewertungssiegel schraeg daneben. Die zweite
             Kachel „7 Leistungen, ein Ansprechpartner" ist entfallen — sie
             sagte zu wenig (Francesco). */ ?>
-    <div class="hero-stats ist-plakette v-kontur">
+    <div class="hero-stats ist-plakette">
       <?php partial('bewertungs-siegel', ['klasse' => 'ist-hero']); ?>
       <?php if ($jahre() !== ''): ?>
       <div class="stat stat-jahre">
