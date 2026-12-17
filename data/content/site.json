@@ -55,7 +55,7 @@
         "hinweis": "In der Regel. Rufen Sie am besten eine Stunde vorher an, dann ist jemand da."
     },
     "urlaub": {
-        "_hinweis": "Hinweis-Leiste oben auf jeder Seite, nur im Zeitraum ab/bis (deutsche Zeit). Format TT.MM.JJJJ HH:MM. Ab dem Zeitpunkt in 'bis' ist sie von selbst wieder weg. Erster Einsatz: Betriebsurlaub 28.12.2026 bis 12.01.2027, Daniels Wunsch.",
+        "_hinweis": "Fenster beim Aufruf der Seite (einmal pro Besucher), nur im Zeitraum ab/bis (deutsche Zeit). Format TT.MM.JJJJ HH:MM. Ab dem Zeitpunkt in 'bis' ist es von selbst wieder weg. Erster Einsatz: Betriebsurlaub 28.12.2026 bis 12.01.2027, Daniels Wunsch.",
         "titel": "Betriebsurlaub vom 28. Dezember bis 12. Januar.",
         "text": "Ab dem 13. Januar sind wir wieder für Sie da.",
         "ab": "27.12.2026 18:00",

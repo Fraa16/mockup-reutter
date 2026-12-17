@@ -168,17 +168,24 @@ $werkstatt    = festnetz();
         denselben Wert benutzen koennen. */ ?>
 <div class="kopf-abstand" aria-hidden="true"></div>
 
-<main id="inhalt">
-<?php /* Urlaubshinweis: steht nur im Zeitraum aus den Stammdaten da und ist
-        danach von selbst weg (urlaub_hinweis()). Als erstes Element im
-        <main>, damit „Zum Inhalt springen" ihn nicht ueberspringt. Er laeuft
-        mit dem Inhalt — in den fixierten Kopf gehoert er nicht, dessen Hoehe
-        steckt an zu vielen Stellen. */ ?>
+<?php /* Urlaubshinweis als Fenster: steht nur im Zeitraum aus den
+        Stammdaten im HTML (urlaub_hinweis()) und ist danach von selbst weg.
+        Geoeffnet wird es von main.js — einmal pro Urlaub und Browser, nicht
+        auf jeder Unterseite neu. Ohne JavaScript bleibt es zu; die Seite
+        selbst ist davon nicht betroffen. Schliessen geht auch ohne Skript
+        ueber das Formular mit method="dialog". */ ?>
 <?php if (($urlaub = urlaub_hinweis()) !== null): ?>
-<section class="urlaub-hinweis" aria-label="Betriebsurlaub">
-  <div class="wrap">
+<?php /* „28. Dezember" bleibt beim Umbruch zusammen. */
+      $datum_zusammen = static fn (string $t): string => preg_replace('/(\d{1,2}\.) (?=\p{Lu})/u', '$1&nbsp;', h($t)); ?>
+<dialog class="urlaub-popup" id="urlaub-popup" aria-labelledby="urlaub-titel" data-kennung="<?= attr($urlaub['kennung']) ?>">
+  <form method="dialog" class="urlaub-popup-inhalt">
+    <button class="urlaub-schliessen" value="x" aria-label="Hinweis schließen"><?= icon('schliessen') ?></button>
     <span class="urlaub-icon"><?= icon('kalender') ?></span>
-    <p><strong><?= h($urlaub['titel']) ?></strong><?php if ($urlaub['text'] !== ''): ?> <span><?= h($urlaub['text']) ?></span><?php endif; ?></p>
-  </div>
-</section>
+    <h2 id="urlaub-titel"><?= $datum_zusammen($urlaub['titel']) ?></h2>
+    <?php if ($urlaub['text'] !== ''): ?><p><?= $datum_zusammen($urlaub['text']) ?></p><?php endif; ?>
+    <button class="btn btn-red" value="ok" autofocus>Verstanden</button>
+  </form>
+</dialog>
 <?php endif; ?>
+
+<main id="inhalt">

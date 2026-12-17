@@ -45,7 +45,7 @@ function site(): array
 }
 
 /**
- * Der Urlaubshinweis oben auf jeder Seite — aber nur im eingetragenen
+ * Das Urlaubsfenster beim Aufruf der Seite — aber nur im eingetragenen
  * Zeitraum. So erscheint und verschwindet er von selbst, ohne dass jemand
  * am Stichtag etwas umstellen muss.
  *
@@ -58,7 +58,7 @@ function site(): array
  * $jetzt nur fuer Tests. Lokal laesst sich ein Zeitpunkt auch ueber die
  * Umgebungsvariable REUTTER_JETZT vorgeben (php -S, gleiches Format).
  *
- * @return array{titel:string,text:string}|null
+ * @return array{titel:string,text:string,kennung:string}|null
  */
 function urlaub_hinweis(?DateTimeImmutable $jetzt = null): ?array
 {
@@ -90,7 +90,13 @@ function urlaub_hinweis(?DateTimeImmutable $jetzt = null): ?array
         return null;
     }
 
-    return ['titel' => $titel, 'text' => trim((string) ($u['text'] ?? ''))];
+    return [
+        'titel'   => $titel,
+        'text'    => trim((string) ($u['text'] ?? '')),
+        // Wer das Fenster weggeklickt hat, sieht es in diesem Urlaub nicht
+        // wieder; beim naechsten Zeitraum aendert sich die Kennung.
+        'kennung' => $ab->format('YmdHi') . '-' . $bis->format('YmdHi'),
+    ];
 }
 
 /**
