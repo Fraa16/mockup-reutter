@@ -959,7 +959,9 @@ a.bewertungs-siegel:focus-visible{outline:2px solid var(--red);outline-offset:4p
 @keyframes siegelDreh{to{transform:rotate(360deg)}}
 
 /* Im Kopf der Startseite: die Jahre im Handwerk als grosse Konturzahl frei
-   auf dem Foto, ohne Kasten. Das Siegel steht schraeg rechts daneben. */
+   auf dem Foto, ohne Kasten. Das Siegel klebt schraeg ueber der „1" — die
+   Ueberlappung ist gewollt (Francesco). Gesetzt wird es von links, damit der
+   Abstand zur Zahl auf jeder Breite gleich bleibt. */
 .hero-stats.ist-plakette{
   position:relative;display:block;background:none;border:0;
   -webkit-backdrop-filter:none;backdrop-filter:none;
@@ -976,24 +978,23 @@ a.bewertungs-siegel:focus-visible{outline:2px solid var(--red);outline-offset:4p
 }
 .hero-stats.ist-plakette .stat-jahre .label .swash{width:16px;height:8px;flex:none}
 .bewertungs-siegel.ist-hero{
-  position:absolute;z-index:2;top:34px;right:-30px;width:150px;height:150px;
+  position:absolute;z-index:2;top:12px;left:158px;width:150px;height:150px;
   transform:rotate(-9deg);filter:drop-shadow(0 14px 26px rgba(0,0,0,.55));
 }
 a.bewertungs-siegel.ist-hero:hover{transform:rotate(-15deg) scale(1.05)}
 /* Bis 1200 px ist die rechte Spalte nur 300 px breit — Zahl und Siegel
-   ruecken zusammen, damit das Siegel weder die „1" noch den Bildrand trifft. */
+   werden kleiner, damit das Siegel nicht an den Bildrand stoesst. */
 @media (max-width: 1200px){
   .hero-stats.ist-plakette .stat-jahre .value{font-size:180px}
-  .bewertungs-siegel.ist-hero{top:12px;right:-6px;width:132px;height:132px}
+  .bewertungs-siegel.ist-hero{top:6px;left:128px;width:132px;height:132px}
 }
 @media (max-width: 980px){
   .hero-stats.ist-plakette .stat-jahre .value{font-size:170px}
-  /* Einspaltig steht die Zahl links — das Siegel bleibt dicht an der „1". */
-  .bewertungs-siegel.ist-hero{top:6px;right:auto;left:168px;width:132px;height:132px}
+  .bewertungs-siegel.ist-hero{top:4px;left:124px;width:132px;height:132px}
 }
 @media (max-width: 640px){
   .hero-stats.ist-plakette .stat-jahre .value{font-size:150px}
-  .bewertungs-siegel.ist-hero{left:148px;width:116px;height:116px}
+  .bewertungs-siegel.ist-hero{top:2px;left:112px;width:116px;height:116px}
   .reviews-head .bewertungs-siegel{width:124px;height:124px;margin-bottom:0}
 }
 
