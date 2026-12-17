@@ -1232,7 +1232,7 @@ a.karten-quelle:hover{color:var(--black);text-decoration:underline}
 .partner-links{display:flex;flex-wrap:wrap;gap:10px 32px}
 .partner-links a{font:500 15px/1.3 var(--font-body);color:var(--gray-150)}
 .partner-links a:hover{color:#fff}
-/* Optionaler Satz hinter dem Namen (Panel: „Satz dazu"), z. B. bei Faude. */
+/* Optionaler Satz hinter dem Namen (Panel: „Satz dazu"). */
 .partner-links .partner-satz{font-size:13.5px;color:var(--gray-500);margin-left:4px}
 .partner-links a:hover .partner-satz{color:var(--gray-350)}
 .footer-bottom{
