@@ -91,6 +91,28 @@ $email            = (string) get($s, 'kontakt.email', '');
         </div>
       </div>
     </div>
+    <?php
+      /* Partner und Freunde — Daniels Wunsch vom Dezember 2026. Eigene Zeile
+         unter den Spalten statt einer fuenften Spalte: Die Liste darf wachsen,
+         ohne dass die Spalten darueber enger werden. Nur http(s)-Adressen,
+         damit ein Tippfehler im Panel keinen kaputten Link erzeugt. */
+      $partner = array_values(array_filter(
+          (array) get($s, 'footer.partner.eintraege', []),
+          static fn ($p): bool => is_array($p)
+              && trim((string) ($p['name'] ?? '')) !== ''
+              && preg_match('#^https?://#i', (string) ($p['adresse'] ?? '')) === 1
+      ));
+    ?>
+    <?php if ($partner !== []): ?>
+    <div class="footer-partner">
+      <div class="heading"><?= h(get($s, 'footer.partner.titel', 'Partner und Freunde')) ?></div>
+      <div class="partner-links">
+        <?php foreach ($partner as $p): ?>
+          <a href="<?= attr(trim((string) $p['adresse'])) ?>" target="_blank" rel="noopener"><?= h(trim((string) $p['name'])) ?></a>
+        <?php endforeach; ?>
+      </div>
+    </div>
+    <?php endif; ?>
     <div class="footer-bottom">
       <span>© <?= date('Y') ?> <?= h(get($s, 'firma.name')) ?> · Alle Rechte vorbehalten</span>
       <span><?= h(get($s, 'oeffnungszeiten.text')) ?></span>

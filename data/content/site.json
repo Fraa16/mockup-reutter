@@ -138,7 +138,33 @@
                 "label": "Galerie",
                 "ziel": "/galerie/"
             }
-        ]
+        ],
+        "partner": {
+            "_hinweis": "Daniels Wunsch vom Dezember 2026: Partner und Freunde verlinken, unten im Fuss jeder Seite. Folientechnik Socha hat keine funktionierende Website (folientechnik-socha.de leitet auf eine Seite mit Serverfehler), deshalb fuehrt der Link zum Google-Eintrag.",
+            "titel": "Partner und Freunde",
+            "eintraege": [
+                {
+                    "name": "Getränke Keck",
+                    "adresse": "https://www.getraenke-keck.de/"
+                },
+                {
+                    "name": "Eva Paule Hairstyling",
+                    "adresse": "https://evapaule.de/"
+                },
+                {
+                    "name": "b&w exclusiv",
+                    "adresse": "https://www.bwexclusiv.de/"
+                },
+                {
+                    "name": "Schulz Werbetechnik",
+                    "adresse": "https://www.schulz-werbetechnik.de/"
+                },
+                {
+                    "name": "Folientechnik Socha",
+                    "adresse": "https://www.google.com/maps/search/?api=1&query=Folientechnik%20Socha%20Besigheim"
+                }
+            ]
+        }
     },
     "bewertungen": {
         "titel": "Was Kunden schreiben",

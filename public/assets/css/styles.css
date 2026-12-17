@@ -1171,6 +1171,15 @@ a.karten-quelle:hover{color:var(--black);text-decoration:underline}
 .footer-col .links a:hover{color:#fff}
 .footer-col .links span.muted{color:var(--gray-400)}
 
+/* Partner und Freunde: eigene Zeile zwischen den Spalten und der Copyright-Zeile. */
+.footer-partner{
+  border-top:1px solid rgba(255,255,255,.1);padding:26px 0;
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:14px 40px;
+}
+.footer-partner .heading{font:600 11.5px/1 var(--font-body);letter-spacing:.2em;text-transform:uppercase;color:var(--gray-500)}
+.partner-links{display:flex;flex-wrap:wrap;gap:10px 32px}
+.partner-links a{font:500 15px/1.3 var(--font-body);color:var(--gray-150)}
+.partner-links a:hover{color:#fff}
 .footer-bottom{
   border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:flex;align-items:center;justify-content:space-between;
 }
@@ -3453,6 +3462,7 @@ a.recht-chip:hover{border-color:var(--red);color:#fff}
   .footer-col:nth-child(2){grid-column:1 / -1}
   .footer-col .heading{margin-bottom:14px}
   .footer-bottom{flex-direction:column;align-items:flex-start;gap:8px}
+  .footer-partner{flex-direction:column;align-items:flex-start;gap:14px}
   .site-footer{padding-top:52px}
 
   /* Bar reduces to the two actions; the headline would wrap badly. */
@@ -3683,6 +3693,8 @@ a.recht-chip:hover{border-color:var(--red);color:#fff}
   .footer-col .links span{padding-block:6px}
   .footer-brand .contact{gap:0}
   .footer-brand .contact a{min-height:44px;display:flex;align-items:center}
+  .partner-links{gap:0 24px}
+  .partner-links a{min-height:44px;display:flex;align-items:center}
 
   /* Schrittanzeige: der Punkt bleibt 34 px gross, die Flaeche waechst nach
      aussen — negatives margin haelt das Layout an seinem Platz. */
