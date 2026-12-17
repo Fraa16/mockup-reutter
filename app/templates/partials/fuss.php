@@ -115,7 +115,8 @@ $email            = (string) get($s, 'kontakt.email', '');
       <div class="heading"><?= h(get($s, 'footer.partner.titel', 'Partner und Freunde')) ?></div>
       <div class="partner-links">
         <?php foreach ($partner as $p): ?>
-          <a href="<?= attr(trim((string) $p['adresse'])) ?>" target="_blank" rel="noopener"><?= h(trim((string) $p['name'])) ?></a>
+          <?php $satz = trim((string) ($p['satz'] ?? '')); ?>
+          <a href="<?= attr(trim((string) $p['adresse'])) ?>" target="_blank" rel="noopener"><?= h(trim((string) $p['name'])) ?><?php if ($satz !== ''): ?> <span class="partner-satz"><?= h($satz) ?></span><?php endif; ?></a>
         <?php endforeach; ?>
       </div>
     </div>
