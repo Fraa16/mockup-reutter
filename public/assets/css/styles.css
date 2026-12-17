@@ -1195,6 +1195,9 @@ a.karten-quelle:hover{color:var(--black);text-decoration:underline}
 .partner-links{display:flex;flex-wrap:wrap;gap:10px 32px}
 .partner-links a{font:500 15px/1.3 var(--font-body);color:var(--gray-150)}
 .partner-links a:hover{color:#fff}
+/* Optionaler Satz hinter dem Namen (Panel: „Satz dazu"), z. B. bei Faude. */
+.partner-links .partner-satz{font-size:13.5px;color:var(--gray-500);margin-left:4px}
+.partner-links a:hover .partner-satz{color:var(--gray-350)}
 .footer-bottom{
   border-top:1px solid rgba(255,255,255,.1);padding:24px 0;display:flex;align-items:center;justify-content:space-between;
 }
@@ -3723,6 +3726,10 @@ a.recht-chip:hover{border-color:var(--red);color:#fff}
   .footer-brand .contact a{min-height:44px;display:flex;align-items:center}
   .partner-links{gap:0 24px}
   .partner-links a{min-height:44px;display:flex;align-items:center}
+  /* Name und Satz bleiben je in einer Zeile; reicht der Platz nicht, rutscht
+     der Satz darunter statt beide in schmale Spalten zu quetschen. */
+  .partner-links a:has(.partner-satz){flex-wrap:wrap;align-content:center;column-gap:6px}
+  .partner-links .partner-satz{margin-left:0;white-space:nowrap}
 
   /* Schrittanzeige: der Punkt bleibt 34 px gross, die Flaeche waechst nach
      aussen — negatives margin haelt das Layout an seinem Platz. */

@@ -281,6 +281,7 @@ return [
                      'subfelder' => [
                         ['pfad' => 'name',    'typ' => 'text', 'label' => 'Name', 'hilfe' => 'So wie er auf der Seite stehen soll, z. B. Getränke Keck'],
                         ['pfad' => 'adresse', 'typ' => 'text', 'label' => 'Website', 'hilfe' => 'Vollständig mit https://, z. B. https://www.getraenke-keck.de/'],
+                        ['pfad' => 'satz',    'typ' => 'text', 'label' => 'Satz dazu (freiwillig)', 'hilfe' => 'Steht klein und grau hinter dem Namen, z. B. Durchpoliert und abkassiert. Leer lassen, wenn keiner gewünscht ist.'],
                      ]],
                 ],
             ],
