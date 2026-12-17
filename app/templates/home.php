@@ -72,7 +72,7 @@ partial('kopf', [
             gross, und das Bewertungssiegel schraeg an ihrer Ecke. Die zweite
             Kachel „7 Leistungen, ein Ansprechpartner" ist entfallen — sie
             sagte zu wenig (Francesco). */ ?>
-    <div class="hero-stats ist-plakette">
+    <div class="hero-stats ist-plakette v-kontur">
       <?php partial('bewertungs-siegel', ['klasse' => 'ist-hero']); ?>
       <?php if ($jahre() !== ''): ?>
       <div class="stat stat-jahre">
