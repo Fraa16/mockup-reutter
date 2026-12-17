@@ -85,6 +85,10 @@
     const chipleiste = document.getElementById('hotspot-chips');
     if (chipleiste) chipleiste.hidden = false;
 
+    // Erst mit diesem Skript liegen die Tafeln uebereinander (siehe CSS
+    // „ist-umschaltbar"). Ohne es stehen sie untereinander und bleiben lesbar.
+    document.getElementById('hotspot').classList.add('ist-umschaltbar');
+
     // Tippt man auf dem Handy einen Marker im Bild an, wechselt die Tafel —
     // die Chipleiste blieb aber stehen, und der aktive Chip lag oft ausserhalb
     // (Daniel, Dezember 2026: „springen nicht auf die ausgewaehlte Nummer").

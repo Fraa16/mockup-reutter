@@ -1266,6 +1266,19 @@ a.karten-quelle:hover{color:var(--black);text-decoration:underline}
    Hotspot — alle sieben Panels liegen im HTML, nur eines ist sichtbar
    ========================================================================== */
 .hs-panel{display:flex;flex-direction:column;flex:1}
+/* Am Desktop steht das Foto neben den Tafeln und ist so hoch wie die Zeile.
+   Richtete sich die Zeile nach der gerade sichtbaren Tafel, wuchs und
+   schrumpfte das Foto bei jedem Wechsel um bis zu 120 px — object-fit:cover
+   zoomte dabei sichtbar mit (Dezember 2026). Deshalb liegen alle Tafeln in
+   derselben Zelle; die verborgenen halten unsichtbar ihren Platz, die Zeile
+   ist immer so hoch wie die laengste. Unter 1200 px steht das Foto ueber den
+   Tafeln mit festem Seitenverhaeltnis und braucht das nicht. */
+@media (min-width: 1201px){
+  .hotspot-panel.ist-umschaltbar .hotspot-detail{display:grid;grid-template-columns:minmax(0,1fr)}
+  .hotspot-panel.ist-umschaltbar .hs-panel{grid-area:1 / 1}
+  /* !important gegen die allgemeine [hidden]-Regel oben; spezifischer, gilt also nur hier. */
+  .hotspot-panel.ist-umschaltbar .hs-panel[hidden]{display:flex !important;visibility:hidden}
+}
 .hotspot-detail .cta{flex-wrap:wrap}
 .hint-link{
   font:600 13.5px/1.4 var(--font-body);color:var(--gray-150);

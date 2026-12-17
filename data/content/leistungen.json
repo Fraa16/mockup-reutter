@@ -3,29 +3,9 @@
     "_hotspot_hinweis": "x/y sind Prozentwerte im Bildrahmen und auf das aktuelle Platzhalterfoto ausgerichtet. Sobald ein echtes Fahrzeugfoto hochgeladen wird, muessen die Marker im Panel neu gesetzt werden.",
     "eintraege": [
         {
-            "slug": "fahrzeugpflege-exterieur",
-            "eigene_seite": true,
-            "num": "01",
-            "tag": "Exterieur",
-            "label": "Lack & Politur",
-            "titel": "Lackaufbereitung & Politur",
-            "lead": "Mehrstufige Politur nach Lackdickenmessung. Wir schleifen nur so viel weg, wie nötig ist — und versiegeln danach, damit das Ergebnis nicht nach der ersten Wäsche verschwindet.",
-            "bullets": [
-                "Lackdickenmessung vor jedem Schliff",
-                "Kratzer und Hologramme raus, nicht überdeckt",
-                "Versiegelung oder Keramikschutz zum Abschluss"
-            ],
-            "hotspot": {
-                "x": 29,
-                "y": 43
-            },
-            "chip": "Exterieur-Pflege",
-            "seitenname": "Fahrzeugpflege Exterieur"
-        },
-        {
             "slug": "dellen-hagelschaden",
             "eigene_seite": true,
-            "num": "02",
+            "num": "01",
             "tag": "Karosserie",
             "label": "Dellen & Hagel",
             "titel": "Dellenbeseitigung & Hagelschaden",
@@ -36,11 +16,31 @@
                 "Einzelne Parkdellen meist am selben Tag"
             ],
             "hotspot": {
-                "x": 56,
-                "y": 53
+                "x": 29,
+                "y": 43
             },
             "chip": "Dellen / Hagelschaden",
             "seitenname": "Hagelschaden & Dellen"
+        },
+        {
+            "slug": "fahrzeugpflege-exterieur",
+            "eigene_seite": true,
+            "num": "02",
+            "tag": "Exterieur",
+            "label": "Lack & Politur",
+            "titel": "Lackaufbereitung & Politur",
+            "lead": "Mehrstufige Politur nach Lackdickenmessung. Wir schleifen nur so viel weg, wie nötig ist — und versiegeln danach, damit das Ergebnis nicht nach der ersten Wäsche verschwindet.",
+            "bullets": [
+                "Lackdickenmessung vor jedem Schliff",
+                "Kratzer und Hologramme raus, nicht überdeckt",
+                "Versiegelung oder Keramikschutz zum Abschluss"
+            ],
+            "hotspot": {
+                "x": 56,
+                "y": 53
+            },
+            "chip": "Exterieur-Pflege",
+            "seitenname": "Fahrzeugpflege Exterieur"
         },
         {
             "slug": "lackierarbeiten",
