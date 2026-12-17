@@ -162,6 +162,10 @@
                 {
                     "name": "Folientechnik Socha",
                     "adresse": "https://www.google.com/maps/search/?api=1&query=Folientechnik%20Socha%20Besigheim"
+                },
+                {
+                    "name": "Chatifa",
+                    "adresse": "https://chatifa.de/"
                 }
             ]
         }
