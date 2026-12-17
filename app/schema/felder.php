@@ -272,6 +272,18 @@ return [
                      ]],
                 ],
             ],
+            [
+                'titel'   => 'Partner und Freunde',
+                'hinweis' => 'Diese Links stehen unten im Fußbereich jeder Seite. Name oder Adresse lassen sich hier ändern; ein Eintrag mit leerer Adresse wird nicht angezeigt. Einen weiteren Partner trägt der Webentwickler ein.',
+                'felder'  => [
+                    ['pfad' => 'footer.partner.titel', 'typ' => 'text', 'label' => 'Überschrift'],
+                    ['pfad' => 'footer.partner.eintraege', 'typ' => 'liste', 'label' => 'Partner', 'min' => 0, 'max' => 12, 'sortierbar' => true,
+                     'subfelder' => [
+                        ['pfad' => 'name',    'typ' => 'text', 'label' => 'Name', 'hilfe' => 'So wie er auf der Seite stehen soll, z. B. Getränke Keck'],
+                        ['pfad' => 'adresse', 'typ' => 'text', 'label' => 'Website', 'hilfe' => 'Vollständig mit https://, z. B. https://www.getraenke-keck.de/'],
+                     ]],
+                ],
+            ],
         ],
     ],
 
