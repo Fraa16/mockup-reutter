@@ -1407,6 +1407,16 @@ a.karten-quelle:hover{color:var(--black);text-decoration:underline}
 .kachel-pfeil{flex:none;font:700 22px/1 var(--font-display);transition:transform .18s}
 .kontakt-kachel:hover .kachel-pfeil{transform:translateX(4px)}
 .kontakt-kachel:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* E-Mail unter den Kacheln (Kontaktseite): bewusst leiser als die Nummern. */
+.kontakt-mail{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:15px 22px;
+  border:1px solid rgba(255,255,255,.12);color:#fff;transition:border-color .18s,background .18s;
+}
+.kontakt-mail:hover{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.035)}
+.kontakt-mail:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.kontakt-mail .icon{width:18px;height:18px;flex:none;color:var(--rot-schrift)}
+.kontakt-mail-label{font:600 11.5px/1 var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--rot-schrift)}
+.kontakt-mail-adresse{font:600 16px/1.3 var(--font-body);color:#fff;overflow-wrap:anywhere}
 
 /* Knopfpaare in Abschnitten, die vorher einen einzelnen Knopf hatten. */
 .ablauf-intro .cta-row,

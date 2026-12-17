@@ -136,8 +136,9 @@ function seo_jsonld_betrieb(): array
         'url'       => absolut('/'),
         // Die Werkstattnummer, wie im Google-Unternehmensprofil — Name,
         // Anschrift und Nummer sollen dort und hier gleich lauten. Keine
-        // E-Mail-Adresse: Der Betrieb will angerufen werden, die Adresse steht
-        // nur noch im Impressum.
+        // E-Mail-Adresse: Der Betrieb will angerufen werden. Auf der Seite
+        // steht sie seit Dezember 2026 wieder (Fuss, Kontaktseite), aber
+        // Google soll als Kontaktweg weiter die Nummer zeigen.
         'telephone' => get($s, 'kontakt.telefon_link'),
         'address'   => [
             '@type'           => 'PostalAddress',

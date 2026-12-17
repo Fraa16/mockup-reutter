@@ -6,7 +6,8 @@
  * und Versicherung, das Formular ganz unten. Der Inhaber will angerufen
  * werden; das Formular bleibt nur fuer die, die lieber schreiben. Das
  * Kontaktband im Fuss ist abgeschaltet, weil dieselben Kacheln schon im
- * Kopf der Seite stehen.
+ * Kopf der Seite stehen. Seit Dezember 2026 steht unter den beiden Nummern
+ * auch wieder die E-Mail-Adresse.
  *
  * @var array<string,mixed> $seite
  */
@@ -49,7 +50,7 @@ partial('kopf', [
         <h1><?= h(get($seite, 'hero.titel')) ?></h1>
         <p class="lead"><?= h(get($seite, 'hero.lead')) ?></p>
       </div>
-      <?php partial('kontakt-kacheln'); ?>
+      <?php partial('kontakt-kacheln', ['mit_mail' => true]); ?>
     </div>
   </div>
 </section>

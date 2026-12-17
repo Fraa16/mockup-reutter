@@ -23,6 +23,7 @@ $zeigeLeiste      = $zeigeLeiste      ?? true;
 $ctaUeberschrift  = $ctaUeberschrift  ?? 'Sagen Sie uns, was ansteht.';
 $anruf            = anruf();
 $werkstatt        = festnetz();
+$email            = (string) get($s, 'kontakt.email', '');
 
 ?>
 </main>
@@ -50,11 +51,15 @@ $werkstatt        = festnetz();
         <img class="logo-bild ist-gross" src="<?= attr(asset('logo/reutter-weiss.svg')) ?>"
              alt="Smartrepair Reutter" width="1697" height="131" loading="lazy">
         <p><?= h(get($s, 'footer.beschreibung')) ?></p>
-        <?php /* Keine E-Mail-Adresse mehr: Der Betrieb will angerufen werden.
-                Die Adresse steht weiter im Impressum, wo sie Pflicht ist. */ ?>
+        <?php /* Von Oktober bis Dezember 2026 stand hier keine E-Mail-Adresse,
+                weil der Betrieb angerufen werden will. Seit Dezember 2026 steht
+                sie wieder da — nach den beiden Nummern, die zuerst kommen. */ ?>
         <div class="contact">
           <a href="<?= attr($anruf['ziel']) ?>">Mobil <?= h($anruf['anzeige']) ?></a>
           <a href="<?= attr($werkstatt['ziel']) ?>">Werkstatt <?= h($werkstatt['anzeige']) ?></a>
+          <?php if ($email !== ''): ?>
+          <a href="mailto:<?= attr($email) ?>">E-Mail <?= h($email) ?></a>
+          <?php endif; ?>
         </div>
       </div>
       <div class="footer-col">
