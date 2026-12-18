@@ -8,7 +8,7 @@ Stand: 18.12.2026, abgeglichen mit der Liste im Profil (Screenshot vom selben Ta
 
 | Eintrag im Profil | Was tun | Beschreibung |
 |---|---|---|
-| Reifen | **löschen**, dafür „Felgen- & Reifenpflege“ neu anlegen | — |
+| Reifen | behalten | Text „Reifen“ |
 | Karosserie und Leisten | behalten | Text „Karosserie und Leisten“ |
 | Smartrepair Dellendoktor Beulendoktor | **löschen** | — |
 | Dellendoktor | behalten | Text „Dellen“ |
@@ -17,8 +17,6 @@ Stand: 18.12.2026, abgeglichen mit der Liste im Profil (Screenshot vom selben Ta
 | Lackierung | behalten | Text „Lackierung“ |
 | Dellenbeseitigung | behalten | Text „Dellen“ |
 | Hagelschaden Reparatur | behalten | Text „Hagelschaden“ |
-
-**Warum „Reifen“ raus:** Die Website nennt bei Reifen nur Pflege (Reifenflanken matt statt glänzend), keinen Reifenwechsel. Mit „Reifen“ in der Liste kann Google den Betrieb auch bei Suchen wie „Reifenwechsel Korntal“ zeigen, und dann ruft jemand umsonst an. Wechselt Daniel doch Reifen, bleibt der Eintrag und bekommt den Text „Felgen- & Reifenpflege“.
 
 **Warum „Smartrepair Dellendoktor Beulendoktor“ raus:** Doppelt zu „Dellendoktor“ und „Beulendoktor“, die beide bleiben. Als Name liest es sich wie eine Stichwortliste.
 
@@ -44,6 +42,14 @@ Dellen raus ohne Lackieren: mit Hebelwerkzeug von innen oder Klebetechnik von au
 <sub>248 Zeichen</sub>
 
 Für Dellendoktor, Beulendoktor und Dellenbeseitigung.
+
+### Reifen
+
+Reifenwechsel. Auf Wunsch gleich mit Felgenpflege: säurefrei gereinigt, auch innen und im Felgenbett, versiegelt gegen eingebrannten Bremsstaub. Die Reifenflanken danach matt statt speckig glänzend.
+
+<sub>198 Zeichen</sub>
+
+Dass Daniel Reifen wechselt, hat er am 18.12.2026 bestätigt. Auf der Website steht es bisher nicht.
 
 ### Hagelschaden
 
