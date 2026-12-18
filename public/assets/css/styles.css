@@ -2907,6 +2907,22 @@ a.recht-chip:hover{border-color:var(--red);color:#fff}
 @media (max-width: 640px){
   .transport-bild{margin:36px calc(var(--gutter) * -1) 0;aspect-ratio:4/3}
 }
+/* Hagel ohne Foto: Neben dem Text stehen nur die zwei Punkte, darunter
+   blieb rechts eine leere Flaeche. Dort steht die Wortmarke als Kontur,
+   derselbe Gedanke wie die Konturzahl im Kopfbild. Nur solange kein
+   Hagelfoto eingesetzt ist; mit Foto steht das Foto darunter. Untereinander
+   (bis 980 px) gibt es keine Luecke, dann entfaellt sie. */
+.hagel-abschnitt.ohne-bild .grenzen-grid{align-items:stretch}
+.hagel-abschnitt.ohne-bild .grenzen-punkte{position:relative;align-content:start}
+.hagel-abschnitt.ohne-bild .grenzen-punkte::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;
+  aspect-ratio:1704.75/139.25;
+  background:url(/assets/logo/reutter-kontur.svg) no-repeat 0 100%/100% auto;
+  pointer-events:none;
+}
+@media (max-width: 980px){
+  .hagel-abschnitt.ohne-bild .grenzen-punkte::after{display:none}
+}
 .grenzen-punkt{padding:22px 0;border-top:1px solid rgba(10,11,13,.13)}
 .grenzen-punkt h3{margin:0;font:700 18px/1.3 var(--font-display);color:var(--black)}
 .grenzen-punkt p{margin:7px 0 0;font:400 15.5px/1.58 var(--font-body);color:var(--gray-450)}

@@ -91,7 +91,8 @@ partial('kopf', [
         Ueberschrift im Panel entfaellt der ganze Abschnitt. */ ?>
 <?php if ((string) get($seite, 'hagel.titel', '') !== ''): ?>
 <!-- Hagelschaden -->
-<section class="section-white hagel-abschnitt">
+<?php $hagelBild = (string) get($seite, 'hagel.bild', ''); ?>
+<section class="section-white hagel-abschnitt<?= $hagelBild === '' ? ' ohne-bild' : '' ?>">
   <div class="wrap">
     <div class="grenzen-grid">
       <div class="grenzen-intro">
@@ -111,7 +112,7 @@ partial('kopf', [
         <?php endforeach; ?>
       </div>
     </div>
-    <?php if ((string) get($seite, 'hagel.bild', '') !== ''): ?>
+    <?php if ($hagelBild !== ''): ?>
     <figure class="transport-bild">
       <?= bild(get($seite, 'hagel.bild'), get($seite, 'hagel.bild_alt', ''), [
           'class' => 'slot-img',
