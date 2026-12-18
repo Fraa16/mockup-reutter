@@ -1,6 +1,6 @@
 {
     "_hinweis": "Eigene Texte der Uebersichtsseite /leistungen/. Uebernommen aus export/project/Leistungen.dc.html. Die Liste der Leistungen selbst kommt aus leistungen.json ueber leistungen_mit_seite() — hier stehen je Slug nur die Zusaetze, die es nur auf dieser Seite gibt: Kurztext, Schlagworte und Vorschaubild.",
-    "_entfernt_dezember_2026": "Auf Daniels Wunsch entfernt: 'Drei Faelle, die so bei uns reinkommen' (Kombinationen) und 'Was wir nicht machen' (Unfall, Mechanik, Rost). Der Satz zu Raucherfahrzeugen aus dem Fall 'Gebraucht gekauft' steht seitdem im Kurztext der Ozonbehandlung. Nicht wieder einbauen, ohne ihn zu fragen.",
+    "_entfernt_dezember_2026": "Auf Daniels Wunsch entfernt: 'Drei Faelle, die so bei uns reinkommen' (Kombinationen) und 'Was wir nicht machen' (Unfall, Mechanik, Rost). Der Satz zu Raucherfahrzeugen aus dem Fall 'Gebraucht gekauft' ist ebenfalls weg, auch nicht in die Ozon-Zeile uebernommen. Nicht wieder einbauen, ohne ihn zu fragen.",
     "_unbestaetigt": "Zu pruefen: die drei Punkte unter 'Fuer alle Leistungen gilt' (vor allem 'vieles davon auch mobil vor Ort').",
     "seo": {
         "titel": "Leistungen — Smartrepair Reutter, Korntal-Münchingen",
@@ -96,7 +96,7 @@
         "ozonbehandlung": {
             "num": "06",
             "tag": "Interieur",
-            "kurz": "Gegen Rauch, Tiergeruch und Schimmel. Ozon zerlegt die Geruchsmoleküle, statt sie zu überdecken. Bei Raucherfahrzeugen bringt das nur etwas, wenn der Innenraum vorher gründlich gereinigt wurde. Sonst ist der Geruch nach zwei Wochen zurück.",
+            "kurz": "Gegen Rauch, Tiergeruch und Schimmel. Ozon zerlegt die Geruchsmoleküle, statt sie zu überdecken.",
             "schlagworte": [
                 "Rauchgeruch",
                 "Tiergeruch",
