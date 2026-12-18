@@ -49,7 +49,7 @@ Reifenwechsel. Auf Wunsch gleich mit Felgenpflege: säurefrei gereinigt, auch in
 
 <sub>198 Zeichen</sub>
 
-Dass Daniel Reifen wechselt, hat er am 18.12.2026 bestätigt. Auf der Website steht es bisher nicht.
+Dass Daniel Reifen wechselt, hat er am 18.12.2026 bestätigt. Auf der Website steht es seitdem auf der Startseite im Bereich „Felgen & Reifen“.
 
 ### Hagelschaden
 
