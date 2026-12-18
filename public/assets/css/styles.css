@@ -2926,43 +2926,53 @@ a.recht-chip:hover{border-color:var(--red);color:#fff}
 
 /* --- Logo als Deko -------------------------------------------------------
    Dieselbe Kontur-Wortmarke an ein paar Stellen mit Freiraum, angeschnitten
-   am Rand des Abschnitts. Sie liegt hinter allem Inhalt: isolation macht
-   den Abschnitt zur eigenen Ebene, z-index:-1 legt die Grafik ueber dessen
-   Hintergrund, aber unter Text und Karten (die Karten decken sie also ab).
-   overflow:clip statt hidden: Mit hidden klebt .ablauf-intro nicht mehr,
-   position:sticky braucht einen Vorfahren, der nicht selbst scrollt. */
+   am Rand des Abschnitts. Bewusst als zweites Hintergrundbild des Abschnitts
+   und nicht als ::before mit isolation/z-index: Eigene Ebenen unter dem
+   Kopf mit backdrop-filter liessen die Navigationsleiste auf dem Mac
+   kurz verschwinden. Ein Hintergrundbild liegt ohnehin hinter allem Inhalt,
+   wird am Abschnittsrand abgeschnitten und legt keine Ebene an.
+   Die Abschnittsfarbe bleibt, weil nur die background-image-Longhands
+   gesetzt werden. */
 #ablauf,
 #betrieb,
 .reviews-section,
-.anfahrt{position:relative;isolation:isolate;overflow:clip}
-#ablauf::before,
-#betrieb::before,
-.reviews-section::before,
-.anfahrt::before{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  aspect-ratio:1704.75/139.25;
-  background:url(/assets/logo/reutter-kontur.svg) no-repeat 0 0/100% auto;
+.anfahrt{
+  background-image:url(/assets/logo/reutter-kontur.svg);
+  background-repeat:no-repeat;
 }
 /* Ablauf: unten links unter den Anrufknoepfen, links aus dem Bild. */
-#ablauf::before{width:clamp(760px,64vw,1240px);left:-9vw;bottom:max(-2.2vw,-34px)}
+#ablauf{
+  background-size:clamp(760px,64vw,1240px) auto;
+  background-position:left -9vw bottom max(-2.2vw,-34px);
+}
 /* Betrieb und Kundenstimmen: unten rechts, laeuft hinter den Karten durch. */
-#betrieb::before,
-.reviews-section::before{width:clamp(820px,78vw,1320px);right:-16vw;bottom:clamp(14px,2.4vw,40px)}
+#betrieb,
+.reviews-section{
+  background-size:clamp(820px,78vw,1320px) auto;
+  background-position:right -16vw bottom clamp(14px,2.4vw,40px);
+}
 /* Kontakt, Anfahrt: unter der Karte links, links aus dem Bild. */
-.anfahrt::before{width:clamp(700px,60vw,1120px);left:-8vw;bottom:clamp(20px,3vw,48px)}
+.anfahrt{
+  background-size:clamp(700px,60vw,1120px) auto;
+  background-position:left -8vw bottom clamp(20px,3vw,48px);
+}
 /* Tablet: Die Schieberpfeile der Kundenstimmen sitzen tiefer. */
 @media (max-width: 980px){
-  #betrieb::before,
-  .reviews-section::before{bottom:4px}
+  #betrieb,
+  .reviews-section{background-position:right -16vw bottom 4px}
 }
 /* Handy: Unter dem Inhalt bleiben nur 38 bis 68 px frei, darin liegen die
    Pfeile und Punkte der Schieber. Das Logo wird kleiner und sinkt halb aus
    dem Abschnitt, damit es nirgends hinter einem Bedienelement steht. */
 @media (max-width: 640px){
-  #ablauf::before,
-  #betrieb::before,
-  .reviews-section::before,
-  .anfahrt::before{width:560px;bottom:-8px}
+  #ablauf,
+  #betrieb,
+  .reviews-section,
+  .anfahrt{background-size:560px auto}
+  #ablauf{background-position:left -9vw bottom -8px}
+  #betrieb,
+  .reviews-section{background-position:right -16vw bottom -8px}
+  .anfahrt{background-position:left -8vw bottom -8px}
 }
 .grenzen-punkt{padding:22px 0;border-top:1px solid rgba(10,11,13,.13)}
 .grenzen-punkt h3{margin:0;font:700 18px/1.3 var(--font-display);color:var(--black)}
