@@ -1,6 +1,7 @@
 {
     "_hinweis": "Eigene Texte der Uebersichtsseite /leistungen/. Uebernommen aus export/project/Leistungen.dc.html. Die Liste der Leistungen selbst kommt aus leistungen.json ueber leistungen_mit_seite() — hier stehen je Slug nur die Zusaetze, die es nur auf dieser Seite gibt: Kurztext, Schlagworte und Vorschaubild.",
-    "_unbestaetigt": "Zu pruefen: die drei Punkte unter 'Fuer alle Leistungen gilt' (vor allem 'vieles davon auch mobil vor Ort'), die drei Kombinationen und vor allem der Abschnitt 'Was wir nicht machen'. Letzterer sagt, dass Folierung und Scheibentoenung NICHT gemacht werden — das widerspricht dem Abschnitt #beklebung auf der Lackierarbeiten-Seite. Vor Launch aufloesen.",
+    "_entfernt_dezember_2026": "Auf Daniels Wunsch entfernt: 'Drei Faelle, die so bei uns reinkommen' (Kombinationen) und 'Was wir nicht machen' (Unfall, Mechanik, Rost). Der Satz zu Raucherfahrzeugen aus dem Fall 'Gebraucht gekauft' steht seitdem im Kurztext der Ozonbehandlung. Nicht wieder einbauen, ohne ihn zu fragen.",
+    "_unbestaetigt": "Zu pruefen: die drei Punkte unter 'Fuer alle Leistungen gilt' (vor allem 'vieles davon auch mobil vor Ort').",
     "seo": {
         "titel": "Leistungen — Smartrepair Reutter, Korntal-Münchingen",
         "beschreibung": "Sechs Leistungen, ein Betrieb: Exterieur, Interieur, Dellen und Hagelschaden, Lackierarbeiten, Lederreparatur und Ozonbehandlung. Bei Stuttgart, auch mobil."
@@ -95,7 +96,7 @@
         "ozonbehandlung": {
             "num": "06",
             "tag": "Interieur",
-            "kurz": "Gegen Rauch, Tiergeruch und Schimmel. Ozon zerlegt die Geruchsmoleküle, statt sie zu überdecken.",
+            "kurz": "Gegen Rauch, Tiergeruch und Schimmel. Ozon zerlegt die Geruchsmoleküle, statt sie zu überdecken. Bei Raucherfahrzeugen bringt das nur etwas, wenn der Innenraum vorher gründlich gereinigt wurde. Sonst ist der Geruch nach zwei Wochen zurück.",
             "schlagworte": [
                 "Rauchgeruch",
                 "Tiergeruch",
@@ -120,73 +121,6 @@
             "bild_alt": "Grüner Land Rover Defender im Hof",
             "_bild_soll": "Besser waere spaeter: der eigene Transporter oder Abschleppwagen mit aufgeladenem Fahrzeug."
         }
-    },
-    "kombinationen": {
-        "kicker": "Was meistens zusammengehört",
-        "titel": "Drei Fälle, die so bei uns reinkommen.",
-        "beschreibung": "Keine Pakete mit Namen. Nur die Kombinationen, die sich in der Praxis ergeben.",
-        "faelle": [
-            {
-                "kicker": "Nach dem Hagel",
-                "titel": "Dellen drücken, danach Lack aufbereiten",
-                "text": "Nach der Dellenarbeit sieht man die alten Waschkratzer erst richtig. Wer beides zusammen macht, spart den zweiten Termin.",
-                "slugs": [
-                    "dellen-hagelschaden",
-                    "fahrzeugpflege-exterieur"
-                ],
-                "labels": [
-                    "Dellen",
-                    "Exterieur"
-                ]
-            },
-            {
-                "kicker": "Vor dem Verkauf",
-                "titel": "Innenraum, Leder und Politur",
-                "text": "Der erste Eindruck entsteht beim Einsteigen, nicht auf dem Parkplatz. Sitzwange, Lenkrad und Geruch sind wichtiger als jede Felge.",
-                "slugs": [
-                    "fahrzeugpflege-interieur",
-                    "lederreparatur",
-                    "fahrzeugpflege-exterieur"
-                ],
-                "labels": [
-                    "Interieur",
-                    "Leder",
-                    "Exterieur"
-                ]
-            },
-            {
-                "kicker": "Gebraucht gekauft",
-                "titel": "Geruch raus, Kratzer weg",
-                "text": "Bei Raucherfahrzeugen bringt Ozon nur etwas, wenn der Innenraum vorher gründlich gereinigt wurde. Sonst ist der Geruch nach zwei Wochen zurück.",
-                "slugs": [
-                    "fahrzeugpflege-interieur",
-                    "ozonbehandlung"
-                ],
-                "labels": [
-                    "Interieur",
-                    "Ozon"
-                ]
-            }
-        ]
-    },
-    "grenzen": {
-        "titel": "Was wir nicht machen",
-        "lead": "Damit Sie nicht umsonst anrufen. Für alles hier haben wir Betriebe in der Nähe, die wir empfehlen können.",
-        "punkte": [
-            {
-                "titel": "Unfallinstandsetzung",
-                "text": "Richtbank, Rahmen, Achsvermessung — das gehört in die Karosseriewerkstatt."
-            },
-            {
-                "titel": "Mechanik und Elektrik",
-                "text": "Wir sind Aufbereiter, keine Kfz-Werkstatt. Inspektion und Reparatur machen andere."
-            },
-            {
-                "titel": "Rost und Durchrostung",
-                "text": "Oberflächlichen Flugrost bekommen wir weg. Durchgerostetes Blech nicht."
-            }
-        ],
-        "_korrektur": "Der Punkt 'Folierung und Scheibentoenung: Machen wir nicht selbst' ist entfallen. Der Betrieb bietet beides an — die vier Folienvarianten stehen auf /leistungen/lackierarbeiten/#beklebung, Scheibentoenung ist am 04.09.2026 bestaetigt und dort als fuenfte Variante ergaenzt. Die Liste sagte damit das Gegenteil der Lackseite."
     },
     "cta_ueberschrift": "Welche Leistung brauchen Sie?"
 }

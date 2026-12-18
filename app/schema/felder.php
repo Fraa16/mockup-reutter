@@ -459,33 +459,6 @@ return [
                 ],
             ],
             [
-                'titel'  => 'Was meistens zusammengehört',
-                'felder' => [
-                    ['pfad' => 'kombinationen.kicker',       'typ' => 'text',       'label' => 'Zeile über der Überschrift'],
-                    ['pfad' => 'kombinationen.titel',        'typ' => 'text',       'label' => 'Überschrift'],
-                    ['pfad' => 'kombinationen.beschreibung', 'typ' => 'mehrzeilig', 'label' => 'Text daneben'],
-                    ['pfad' => 'kombinationen.faelle', 'typ' => 'liste', 'label' => 'Fall', 'min' => 3, 'max' => 3, 'sortierbar' => false,
-                     'subfelder' => [
-                        ['pfad' => 'kicker', 'typ' => 'text',       'label' => 'Zeile über der Überschrift'],
-                        ['pfad' => 'titel',  'typ' => 'text',       'label' => 'Überschrift'],
-                        ['pfad' => 'text',   'typ' => 'mehrzeilig', 'label' => 'Text'],
-                     ]],
-                ],
-            ],
-            [
-                'titel'   => 'Was wir nicht machen',
-                'hinweis' => 'Ehrlich gehaltene Abgrenzung. Sie spart Anrufe, die niemandem etwas bringen.',
-                'felder'  => [
-                    ['pfad' => 'grenzen.titel', 'typ' => 'text',       'label' => 'Überschrift'],
-                    ['pfad' => 'grenzen.lead',  'typ' => 'mehrzeilig', 'label' => 'Einleitung'],
-                    ['pfad' => 'grenzen.punkte', 'typ' => 'liste', 'label' => 'Punkt', 'min' => 1, 'max' => 8,
-                     'subfelder' => [
-                        ['pfad' => 'titel', 'typ' => 'text',       'label' => 'Überschrift'],
-                        ['pfad' => 'text',  'typ' => 'mehrzeilig', 'label' => 'Erklärung'],
-                     ]],
-                ],
-            ],
-            [
                 'titel'  => 'Kurztexte der sechs Leistungen',
                 'hinweis' => 'Ein Satz je Leistung, dazu die Schlagworte und das Vorschaubild, das beim Überfahren erscheint.',
                 'felder' => [
