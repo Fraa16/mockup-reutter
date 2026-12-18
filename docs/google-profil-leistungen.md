@@ -2,7 +2,7 @@
 
 Im Profil unter **Dienste bearbeiten**. Vorhandene Einträge anklicken und die Beschreibung eintragen, neue über **Weitere Dienstleistungen hinzufügen → eigene Dienstleistung** anlegen ([Google-Hilfe](https://support.google.com/business/answer/9455399?hl=de)). Preis leer lassen.
 
-Stand: 18.12.2026, abgeglichen mit der Liste im Profil (Screenshot vom selben Tag). Jede Aussage steht so schon auf smartrepair-reutter.de. Google empfiehlt für eigene Leistungen höchstens 140 Zeichen Name und 250 Zeichen Beschreibung ([Google Business Profile API, FreeFormServiceItem](https://developers.google.com/my-business/reference/businessinformation/rest/v1/accounts.locations)); alle Texte liegen darunter. Telefonnummern und Links gehören nicht in die Beschreibungen.
+Stand: 18.12.2026, abgeglichen mit der Liste im Profil (Screenshot vom selben Tag). Jede Aussage steht so schon auf smartrepair-reutter.de. Telefonnummern und Links gehören nicht in die Beschreibungen.
 
 ## Was mit den vorhandenen Einträgen passiert
 
@@ -35,81 +35,59 @@ Der Screenshot beginnt mitten in der Liste. Stehen über „Reifen“ noch Eintr
 
 ## Die Texte
 
+Bewusst kurz gehalten: ein, zwei Sätze, was gemacht wird. Die Einzelheiten stehen auf der Website.
+
 ### Dellen
 
-Dellen raus ohne Lackieren: mit Hebelwerkzeug von innen oder Klebetechnik von außen. Der Originallack bleibt. Einzelne Parkdellen meist am selben Tag, Hagelschaden Panel für Panel. Die Begutachtung kostet nichts. In der Halle in Korntal oder mobil.
-
-<sub>248 Zeichen</sub>
+Dellen und Beulen raus ohne Lackieren, der Originallack bleibt. In der Halle in Korntal oder mobil.
 
 Für Dellendoktor, Beulendoktor und Dellenbeseitigung.
 
-### Reifen
-
-Reifenwechsel. Auf Wunsch gleich mit Felgenpflege: säurefrei gereinigt, auch innen und im Felgenbett, versiegelt gegen eingebrannten Bremsstaub. Die Reifenflanken danach matt statt speckig glänzend.
-
-<sub>198 Zeichen</sub>
-
-Dass Daniel Reifen wechselt, hat er am 18.12.2026 bestätigt. Auf der Website steht es seitdem auf der Startseite im Bereich „Felgen & Reifen“.
-
 ### Hagelschaden
 
-Hagelschaden ohne Lackieren: Die Dellen werden Panel für Panel gedrückt, der Originallack bleibt. Meist zwei bis vier Tage. Die Begutachtung kostet nichts. Hagel zahlt meist die Teilkasko, bei kleinen Schäden rechnen wir vor, was günstiger ist.
+Hagelschäden beheben ohne Lackieren. Die Begutachtung kostet nichts.
 
-<sub>244 Zeichen</sub>
+### Reifen
+
+Reifenwechsel, auf Wunsch mit Felgenreinigung.
+
+Dass Daniel Reifen wechselt, hat er am 18.12.2026 bestätigt.
 
 ### Karosserie und Leisten
 
-Dellen in der Karosserie drücken wir ohne Lackieren, der Originallack bleibt. Stoßfänger, Spiegelkappen, Zierleisten und Spoiler werden lackiert, Zierleisten und Spiegelkappen auf Wunsch foliert. Festpreis nach Begutachtung.
-
-<sub>224 Zeichen</sub>
+Dellen an der Karosserie entfernen, Stoßfänger, Spiegelkappen und Zierleisten lackieren.
 
 ### Fahrzeugaufbereitung
 
-Außen: Handwäsche, mehrstufige Politur nach Lackdickenmessung, Versiegelung oder Keramikschutz. Innen: Polster und Teppich nass extrahiert, Kunststoff matt aufgefrischt, Schächte und Fugen. Festpreis nach Begutachtung. In Korntal oder mobil.
-
-<sub>241 Zeichen</sub>
+Aufbereitung innen und außen: Wäsche, Politur, Versiegelung und Innenraumreinigung.
 
 ### Lackierung
 
-Beilackierung und Teillackierung statt ganzer Seite. Den Farbton messen wir am Fahrzeug und spritzen vorher ein Musterblech. Auch Kunststoffteile, Stoßfänger und Anbauteile. Festpreis nach Begutachtung.
-
-<sub>202 Zeichen</sub>
+Teil- und Beilackierung im passenden Farbton, auch Kunststoffteile.
 
 ### Felgen- & Reifenpflege
 
-Felgen werden säurefrei gereinigt, auch innen und im Felgenbett. Versiegelung gegen eingebrannten Bremsstaub. Reifenflanken danach matt statt speckig glänzend. Bordsteinschäden auf Anfrage.
-
-<sub>189 Zeichen</sub>
+Felgen gründlich reinigen und versiegeln, Reifen pflegen.
 
 ### Lackaufbereitung & Politur
 
-Mehrstufige Politur nach Lackdickenmessung: nur so viel Abtrag wie nötig. Kratzer und Hologramme werden entfernt, nicht überdeckt. Danach Versiegelung oder Keramikschutz. Festpreis nach Testfläche. In der Halle in Korntal oder mobil.
-
-<sub>233 Zeichen</sub>
+Politur gegen Kratzer und Hologramme, danach Versiegelung.
 
 ### Innenraumaufbereitung
 
-Sitze, Teppich, Himmel, Schächte und Fugen. Polster und Teppich werden nass extrahiert, nicht nur abgesaugt, hartnäckige Rückstände mit Trockeneis entfernt. Scheiben innen streifenfrei. Festpreis nach Begutachtung. Auch mobil.
-
-<sub>226 Zeichen</sub>
+Sitze, Teppich und Innenraum gründlich reinigen.
 
 ### Lederreparatur
 
-Risse, Brandlöcher, Scheuerstellen und Farbabrieb an Sitzen, Lenkrad, Schaltsack und Türgriffen. Die Narbung des Originalleders wird in die Reparatur geprägt, nachgefärbt wird nur die betroffene Fläche. Festpreis nach zwei Fotos.
-
-<sub>229 Zeichen</sub>
+Risse, Brandlöcher und Abrieb an Sitzen und Lenkrad reparieren.
 
 ### Ozonbehandlung
 
-Gegen Rauch, Tiergeruch und Schimmel. Ozon zerlegt Geruchsmoleküle, statt sie zu überdecken. Lüftung und Klimaanlage werden mitbehandelt. Vorher wird gereinigt, der Festpreis gilt für beides. Nur in der Halle in Korntal.
-
-<sub>220 Zeichen</sub>
+Gegen Rauch-, Tier- und Schimmelgeruch im Fahrzeug.
 
 ### Transport & Abschleppdienst
 
-Abschleppen und Transporte deutschlandweit mit eigenem Fahrzeug. Auch nicht fahrbereite und nicht zugelassene Fahrzeuge, Maschinen und sperriges Gerät. Preis nach Strecke und Aufwand.
-
-<sub>183 Zeichen</sub>
+Abschleppen und Transporte deutschlandweit, auch nicht fahrbereite Fahrzeuge.
 
 ---
 
