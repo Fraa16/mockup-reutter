@@ -41,7 +41,7 @@ Bewusst kurz gehalten: ein, zwei Sätze, was gemacht wird. Die Einzelheiten steh
 
 Dellen und Beulen raus ohne Lackieren, der Originallack bleibt. In der Halle in Korntal oder mobil.
 
-Für Dellendoktor, Beulendoktor und Dellenbeseitigung.
+Derselbe Text in drei getrennten Einträgen: „Dellendoktor“, „Beulendoktor“ und „Dellenbeseitigung“. Nicht zu einem Eintrag zusammenfassen, ein Name mit Kommas liest sich wie eine Stichwortliste.
 
 ### Hagelschaden
 
