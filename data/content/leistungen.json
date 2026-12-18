@@ -76,9 +76,10 @@
             "num": "04",
             "tag": "Exterieur",
             "label": "Felgen & Reifen",
-            "titel": "Felgen- & Reifenpflege",
+            "titel": "Felgen & Reifen",
             "lead": "Felgen werden von innen gereinigt, nicht nur abgespült. Die Reifenflanke bleibt danach matt statt speckig glänzend.",
             "bullets": [
+                "Reifenwechsel",
                 "Säurefreie Reinigung, Felgenbett inklusive",
                 "Bordsteinschäden auf Anfrage",
                 "Versiegelung gegen eingebrannten Bremsstaub"
@@ -87,7 +88,7 @@
                 "x": 26,
                 "y": 60
             },
-            "chip": "Felgenaufbereitung",
+            "chip": "Felgen & Reifen",
             "seitenname": "Felgen- & Reifenpflege"
         },
         {
