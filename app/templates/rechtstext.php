@@ -27,8 +27,11 @@ $rechtsseiten = [
 /* Anschrift und Kontakt stehen mitten in den Rechtssaetzen — als Platzhalter,
    nicht abgeschrieben. Sonst muesste man bei jedem Umzug und jeder neuen
    Rufnummer vier Seiten durchsuchen, und genau das vergisst man.
-   Die Widerrufsanschrift ist bewusst eine andere als die Werkstattanschrift:
-   § 5 DDG will die Niederlassung, Erklaerungen gehen an die Postanschrift. */
+   Zwei Anschriften: Gemeldet ist der Betrieb in Stuttgart (Stammdaten
+   firma.postanschrift, der Schluessel heisst aus alter Zeit so). Diese
+   Anschrift steht in Impressum, Datenschutz und Widerruf. Die Werkstatt in
+   Korntal (firma.strasse/plz/ort) ist die Anfahrt und steht auf der
+   Kontaktseite, im Google-Profil und in den strukturierten Daten. */
 $marken = [
     '{{firma}}'         => (string) get($s, 'firma.name', ''),
     '{{inhaber}}'       => (string) get($s, 'firma.inhaber', ''),
@@ -39,6 +42,8 @@ $marken = [
     '{{ustid}}'         => (string) get($s, 'firma.ustid', ''),
     '{{mobil}}'         => (string) get($s, 'kontakt.mobil', ''),
     '{{werkstatt}}'     => trim(get($s, 'firma.strasse', '') . ', ' . get($s, 'firma.plz', '') . ' ' . get($s, 'firma.ort', ''), ', '),
+    '{{sitz_strasse}}'  => (string) get($s, 'firma.postanschrift.strasse', ''),
+    '{{sitz_plzort}}'   => trim(get($s, 'firma.postanschrift.plz', '') . ' ' . get($s, 'firma.postanschrift.ort', '')),
     '{{postanschrift}}' => trim(get($s, 'firma.postanschrift.strasse', '') . ', ' . get($s, 'firma.postanschrift.plz', '') . ' ' . get($s, 'firma.postanschrift.ort', ''), ', '),
     /* Die Frist steht nur an einer Stelle — in den Stammdaten. Zwei Quellen
        waeren hier besonders heikel: Eine Datenschutzerklaerung, die eine
@@ -183,7 +188,7 @@ partial('kopf', [
         <?php endif; ?>
 
         <?php foreach ($a['nachtext'] ?? [] as $p): ?>
-        <p><?= h($p) ?></p>
+        <p><?= h($einsetzen($p)) ?></p>
         <?php endforeach; ?>
       </section>
       <?php endforeach; ?>

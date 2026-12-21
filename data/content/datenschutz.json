@@ -7,7 +7,7 @@
     },
     "titel": "Datenschutzerklärung",
     "lead": "Was beim Besuch dieser Website und bei einer Anfrage mit Ihren Daten passiert. Kurz vorweg: Diese Seite lädt nichts von fremden Servern nach und setzt keine Cookies, die eine Einwilligung bräuchten.",
-    "stand": "November 2026",
+    "stand": "Dezember 2026",
     "im_aufbau": false,
     "_band_erledigt": "Das Hinweisband ist am 12.09.2026 entfallen. Es stand nur wegen eines einzigen offenen Punktes da — des Auftragsverarbeitungsvertrags mit IONOS — und der ist seit dem 12.09.2026 geschlossen (IONOS-Kundenkonto, Kundennummer des Betriebs, Nachweis per Mail). Damit stimmt der Satz im Abschnitt Hosting, und das Band hat keinen Gegenstand mehr. 'band_hinweis' ist bewusst entfernt und nicht nur leer gesetzt: Bei im_aufbau=false rendert die Vorlage es ohnehin nicht, und ein zurueckgelassener Text waere beim naechsten Umschalten auf true sofort wieder sichtbar — mit einer Aussage, die dann falsch ist.",
     "abschnitte": [
@@ -19,8 +19,8 @@
             "zeilen": [
                 "Daniel Reutter",
                 "Smartrepair Reutter",
-                "{{strasse}}",
-                "{{plzort}}",
+                "{{sitz_strasse}}",
+                "{{sitz_plzort}}",
                 "Telefon: {{telefon}}",
                 "E-Mail: {{email}}"
             ],
