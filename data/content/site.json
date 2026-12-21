@@ -21,7 +21,7 @@
         "_steuernummer": "Nicht noetig und bewusst nicht veroeffentlicht. § 5 DDG verlangt die Umsatzsteuer-Identifikationsnummer, sofern vorhanden — die liegt vor. Die Steuernummer zusaetzlich anzugeben ist nicht gefordert und wird allgemein davon abgeraten.",
         "kammer": "Geklaert: Der Betrieb ist nicht in der Handwerksrolle eingetragen. Fahrzeugpflege und Aufbereitung sind zulassungsfrei, gespritzt wird extern. Der Abschnitt im Impressum ist deshalb entfallen. 'Meisterbetrieb' darf nirgends auf der Website stehen — die Abnahme prueft das.",
         "postanschrift": {
-            "_hinweis": "Rechnungs- und Postanschrift aus dem alten Impressum, vom Kunden am 25.08.2026 bestaetigt. Bewusst getrennt von der Werkstattanschrift: Ins Impressum gehoert nach § 5 DDG die Niederlassung, also die Werkstatt in Korntal. Widerrufserklaerungen gehen hierher.",
+            "_hinweis": "Gemeldete Anschrift des Betriebs (Firmensitz), am 21.12.2026 von Francesco als gemeldete Anschrift bestaetigt. Steht im Impressum, in der Datenschutzerklaerung und im Widerruf. Die Werkstatt oben (firma.strasse/plz/ort) ist nur die Anfahrt: Kontaktseite, Google-Profil, strukturierte Daten. Der Schluessel heisst noch postanschrift, damit im Panel gespeicherte Staende passen.",
             "strasse": "Zabergäustraße 27",
             "plz": "70435",
             "ort": "Stuttgart"

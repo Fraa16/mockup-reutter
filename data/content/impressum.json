@@ -3,11 +3,11 @@
     "_korrektur": "Der Entwurf schrieb 'Angaben gemaess § 5 TMG'. Das Telemediengesetz ist im Mai 2024 durch das Digitale-Dienste-Gesetz abgeloest worden; die Impressumspflicht steht jetzt in § 5 DDG. Ausserdem hatte der Entwurf einen Abschnitt 'EU-Streitschlichtung' mit Verweis auf die OS-Plattform — die wurde zum 20.07.2025 eingestellt, ein Link darauf waere heute falsch. Der Abschnitt nennt deshalb nur noch den VSBG-Hinweis.",
     "seo": {
         "titel": "Impressum — Smartrepair Reutter",
-        "beschreibung": "Anbieterkennzeichnung nach § 5 DDG für Smartrepair Reutter, Lembergstraße 27, 70825 Korntal-Münchingen."
+        "beschreibung": "Anbieterkennzeichnung nach § 5 DDG für Smartrepair Reutter, Zabergäustraße 27, 70435 Stuttgart."
     },
     "titel": "Impressum",
     "lead": "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG). Anschrift, Inhaber, Kontaktdaten und Umsatzsteuer-Identifikationsnummer sind eingetragen.",
-    "stand": "September 2026",
+    "stand": "Dezember 2026",
     "im_aufbau": false,
     "abschnitte": [
         {
@@ -18,12 +18,13 @@
             "zeilen": [
                 "Daniel Reutter",
                 "Smartrepair Reutter",
-                "{{strasse}}",
-                "{{plzort}}",
+                "{{sitz_strasse}}",
+                "{{sitz_plzort}}",
                 "Deutschland"
             ],
             "nachtext": [
-                "Diensteanbieter ist der Inhaber persönlich; „Smartrepair Reutter“ ist die Geschäftsbezeichnung, unter der der Betrieb auftritt."
+                "Diensteanbieter ist der Inhaber persönlich; „Smartrepair Reutter“ ist die Geschäftsbezeichnung, unter der der Betrieb auftritt.",
+                "Anfahrt zur Werkstatt: {{werkstatt}}."
             ]
         },
         {
